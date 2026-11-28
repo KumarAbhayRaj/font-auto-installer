@@ -10,6 +10,8 @@ No setup, no account, no internet, no admin rights. One 35 KB exe.
 
 [![Font Auto Installer website](docs/website.png)](https://kumarabhayraj.github.io/font-auto-installer/)
 
+▶ **[Watch the 20-second demo](https://kumarabhayraj.github.io/font-auto-installer/demo.mp4)**: a font downloaded from Google Fonts, installed and announced near the taskbar, no clicks.
+
 Free automatic font installer for Windows 11 and 10. Install fonts from ZIP, RAR and 7Z files without unzipping, pick variable fonts over static and OTF over TTF, and stop duplicate fonts. Works with fonts from Envato Elements, Google Fonts, Creative Market, Dafont and any foundry.
 
 ---
@@ -35,7 +37,7 @@ This app does all of that by itself in about 5 seconds.
 
 Font packs usually ship the same font several times. For every font family the app follows these rules:
 
-1. **Variable wins.** If the pack has a variable version (detected from the font's own data, or `Variable` / `[wght]` in the file name), only the variable files are installed. One variable file covers every weight. Upright and italic are judged separately, so a pack with an upright-only variable file still gets its static italics.
+1. **Variable wins.** If the pack has a variable version (detected from the font's own data, or `Variable` / `[wght]` in the file name), only the variable files are installed. One variable file covers every weight. Upright and italic are judged separately, so a pack with an upright-only variable file still gets its static italics. Static extras named after one of the variable font's axes (like Google's `Fraunces 72pt Soft`) are skipped too, so a Fraunces download installs 2 files, not 38.
 2. **OTF over TTF.** If the same font comes as both OTF and TTF, the OTF is installed.
 3. **No duplicates.** The same font sitting in two subfolders is installed once, even when the foundry named the OTF and TTF differently (`Bloka-BlackItalic` vs `Bloka Black Italic`).
 4. **No overwrites.** A font that's already installed on your PC is skipped. Nothing that Illustrator, Figma or Word is using gets replaced.

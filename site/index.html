@@ -6,7 +6,7 @@
   <title>Font Auto Installer: install fonts automatically on Windows (free)</title>
   <meta name="description" content="Free Windows app that installs fonts the moment you download them. Unzips ZIP, RAR and 7Z, picks variable over static and OTF over TTF, skips duplicates and shows what got installed. Offline, open source, no admin rights.">
   <link rel="canonical" href="https://kumarabhayraj.github.io/font-auto-installer/">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f5f1ea">
   <meta name="author" content="Kumar Abhay Raj">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
@@ -22,8 +22,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap">
   <link rel="stylesheet" href="style.css">
+  <link rel="preload" as="image" href="demo-poster.jpg">
 
   <script type="application/ld+json">
   {
@@ -44,7 +45,7 @@
         "url": "https://kumarabhayraj.github.io/font-auto-installer/",
         "downloadUrl": "https://github.com/KumarAbhayRaj/font-auto-installer/releases/latest/download/FontAutoInstaller.exe",
         "screenshot": "https://kumarabhayraj.github.io/font-auto-installer/popup.png",
-        "softwareVersion": "1.1.1",
+        "softwareVersion": "1.1.2",
         "fileSize": "50KB",
         "isAccessibleForFree": true,
         "license": "https://opensource.org/licenses/MIT",
@@ -86,71 +87,99 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="top wrap">
-    <a class="name" href="./">Font Auto Installer</a>
+  <header class="top">
+    <a class="name" href="./"><img src="favicon.svg" alt="" width="26" height="26">Font Auto Installer</a>
     <nav aria-label="Main">
       <a class="hide-sm" href="#how">How it works</a>
       <a class="hide-sm" href="#faq">FAQ</a>
       <a class="hide-sm" href="guides/">Guides</a>
-      <a href="https://github.com/KumarAbhayRaj/font-auto-installer">GitHub</a>
+      <a class="pill" href="https://github.com/KumarAbhayRaj/font-auto-installer/releases/latest/download/FontAutoInstaller.exe">Download</a>
     </nav>
   </header>
 
   <main id="main">
     <section class="hero wrap">
-      <h1>Download a font.<br>It's installed.</h1>
-      <p class="lede">A small Windows app that watches your Downloads folder and installs fonts by itself. ZIP, RAR, 7Z, folders or single files.</p>
-      <div class="actions">
-        <a class="button" href="https://github.com/KumarAbhayRaj/font-auto-installer/releases/latest/download/FontAutoInstaller.exe">Download for Windows</a>
-        <span class="meta">Free · 50 KB · Windows 10 and 11 · Mac in progress</span>
+      <h1>Download a font.<br><em>It's installed.</em></h1>
+      <p class="lede">A tiny Windows app that watches your Downloads folder, unpacks ZIP, RAR and 7Z, installs the right files and tells you what you got.</p>
+      <a class="button" href="https://github.com/KumarAbhayRaj/font-auto-installer/releases/latest/download/FontAutoInstaller.exe">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 2.3l6.5-.9v6.3H0zm7.3-1L16 0v7.7H7.3zM0 8.4h6.5v6.3L0 13.8zm7.3 0H16V16l-8.7-1.2z"/></svg>
+        Download for Windows
+      </a>
+      <span class="meta">Free · 50 KB · Windows 10 and 11 · Mac in progress</span>
+    </section>
+
+    <section class="wrap" aria-label="Demo video">
+      <div class="screen">
+        <video id="demo" src="demo.mp4" poster="demo-poster.jpg" autoplay muted loop playsinline preload="metadata"
+          aria-label="Screen recording: Fraunces is downloaded from Google Fonts and a few seconds later a card near the taskbar says Installed 2 fonts, Fraunces"></video>
       </div>
-    </section>
-
-    <section class="wrap" aria-label="Screenshot">
-      <figure class="shot">
-        <img src="popup.png" width="540" height="502" alt="Font Auto Installer popup listing four installed fonts, Grento, Bloka, Calvin and Stellar, each name drawn in its own typeface">
-      </figure>
-      <p class="caption">After each download, a card lists what got installed, each name in its own typeface. Click a name to copy it.</p>
-    </section>
-
-    <section id="how" class="wrap section">
-      <h2>How it works</h2>
-      <ol class="steps">
-        <li>You download a font from anywhere: Envato, Google Fonts, Creative Market, Dafont or a foundry.</li>
-        <li>The app unpacks it, including archives inside archives.</li>
-        <li>It installs the right files for your user, no admin rights needed. Illustrator, Photoshop, Figma and Word see them.</li>
-        <li>The download goes to the Recycle Bin, and a card tells you what you got.</li>
+      <ol class="chapters" aria-hidden="true">
+        <li data-from="0" data-to="5"><div class="bar"><i></i></div>Pick a font on Google Fonts</li>
+        <li data-from="5" data-to="9"><div class="bar"><i></i></div>Hit download</li>
+        <li data-from="9" data-to="15"><div class="bar"><i></i></div>It installs by itself</li>
+        <li data-from="15" data-to="22"><div class="bar"><i></i></div>A card tells you what you got</li>
       </ol>
     </section>
 
-    <section class="wrap section">
-      <h2>What it decides for you</h2>
-      <ul class="list">
-        <li><b>Variable first</b><span>If a pack has a variable font, you get that one file with every weight instead of 18 static ones. Static italics stay when the variable file is upright only.</span></li>
-        <li><b>OTF over TTF</b><span>Same font in both formats? Only the OTF goes in, so your font menu has no doubles.</span></li>
-        <li><b>No duplicates</b><span>Fonts you already have are skipped. Nothing an open app is using gets replaced.</span></li>
-        <li><b>Careful cleanup</b><span>The download is recycled only if it held nothing but fonts and readmes. A pack with a PSD or mockup stays put.</span></li>
-        <li><b>Stays out of the way</b><span>The card never takes focus, so you keep typing. It stays silent in fullscreen and Do Not Disturb.</span></li>
-        <li><b>Light on battery</b><span>No polling. Windows wakes it only when a file lands. Runs in Efficiency mode.</span></li>
-      </ul>
+    <section id="how" class="wrap section">
+      <h2>Stop <em>unzipping</em> fonts.</h2>
+      <div class="cards">
+        <article><p class="big">ZIP, RAR, 7Z</p><h3>Opens everything</h3><p>Folders, single OTF or TTF files and archives inside archives, up to 3 levels deep.</p></article>
+        <article><p class="big">Variable first</p><h3>Picks the right files</h3><p>One variable file instead of 38 statics. OTF over TTF. Italics never lost.</p></article>
+        <article><p class="big">No doubles</p><h3>Skips what you have</h3><p>Fonts already on your PC are left alone. Nothing an open app uses gets replaced.</p></article>
+        <article><p class="big">Recycle Bin</p><h3>Tidies up, carefully</h3><p>The download is recycled only if it held just fonts and readmes. A pack with a PSD stays put.</p></article>
+        <article><p class="big">Never steals focus</p><h3>Stays out of your way</h3><p>Keep typing in Illustrator. Silent during fullscreen games and Do Not Disturb.</p></article>
+        <article><p class="big">~0% CPU</p><h3>Light on battery</h3><p>No polling. Windows wakes it only when a file lands. Runs in Efficiency mode.</p></article>
+      </div>
     </section>
 
     <section class="wrap section">
-      <h2>Private</h2>
-      <p>The app has no internet code at all. No account, no tracking, no ads. It runs as you, never as admin, and touches only your Downloads folder and your personal fonts folder. Every line is public on <a href="https://github.com/KumarAbhayRaj/font-auto-installer">GitHub</a>.</p>
+      <div class="split">
+        <div>
+          <h2>Forgot what you <em>downloaded?</em></h2>
+          <p class="muted">Every font gets a line in your history, its name drawn in its own typeface. Click a name to copy it, then paste it into Illustrator, Figma or Word. Left-click the tray icon any time to see your last 50.</p>
+        </div>
+        <img src="popup.png" width="540" height="502" loading="lazy" alt="Popup listing four installed fonts, Grento, Bloka, Calvin and Stellar, each name drawn in its own typeface">
+      </div>
     </section>
 
-    <section class="wrap section">
-      <h2>Install</h2>
-      <ol class="steps">
+    <section class="wrap section narrow">
+      <h2>Private by <em>design.</em></h2>
+      <p class="muted">No internet code at all. No account, no tracking, no ads. It runs as you, never as admin, and touches only your Downloads folder and your personal fonts folder. Every line is public on <a href="https://github.com/KumarAbhayRaj/font-auto-installer">GitHub</a>.</p>
+      <h3 style="margin-top:36px">Install in 30 seconds</h3>
+      <ol class="steps muted">
         <li>Download <code>FontAutoInstaller.exe</code> and move it to a folder you'll keep, like Documents.</li>
         <li>Double-click it. If Windows says <em>"Windows protected your PC"</em>, click <b>More info</b>, then <b>Run anyway</b>. The app isn't paid-signed.</li>
         <li>An <b>Aa</b> icon appears near the clock, under the <b>^</b> arrow. It starts with Windows from now on.</li>
       </ol>
     </section>
 
-    <section id="faq" class="wrap section">
-      <h2>Questions</h2>
+    <section id="support" class="wrap section narrow" hidden>
+      <div class="fund">
+        <p class="label">The fundraiser nobody asked for</p>
+        <h2 style="margin-bottom:12px">Help me buy my dream <em>RTX 5090.</em></h2>
+        <p class="muted">Unless NVIDIA stops making it first. The app stays free either way. Any amount, no minimum. ₹1 buys a screw.</p>
+        <div class="gpu" role="progressbar" aria-label="RTX 5090 fund" aria-valuemin="0"><i></i></div>
+        <div class="gpu-meta"><span><b id="raised">₹0</b> raised</span><span class="muted" id="goal-text"></span></div>
+        <ul class="milestones" id="milestones"></ul>
+        <div class="donate">
+          <div class="upi" hidden>
+            <p class="label">India · UPI</p>
+            <div id="upi-qr" class="qr" role="img" aria-label="UPI payment QR code"></div>
+            <a class="button upi-link" href="#">Pay with a UPI app</a>
+            <p class="muted">UPI ID: <code id="upi-id"></code></p>
+          </div>
+          <div class="kofi" hidden>
+            <p class="label">Worldwide · Card or PayPal</p>
+            <p class="muted">Through Ko-fi, from any country.</p>
+            <a class="button kofi-link" href="#">Chip in on Ko-fi</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="wrap section narrow">
+      <h2>Questions.</h2>
       <div class="faq">
         <details><summary>How do I install fonts automatically on Windows?</summary><p>Run Font Auto Installer once. It sits in the tray and installs every font that lands in Downloads, usually within 5 seconds.</p></details>
         <details><summary>Can it install fonts straight from a ZIP, RAR or 7Z file?</summary><p>Yes, including archives inside archives up to 3 levels deep. It finds every OTF and TTF file and installs the best ones.</p></details>
@@ -166,32 +195,14 @@
       </div>
     </section>
 
-    <section class="wrap section">
-      <h2>Guides</h2>
+    <section class="wrap section narrow">
+      <h2>Font <em>guides.</em></h2>
       <ul class="guides">
         <li><a href="guides/install-fonts-from-zip-windows.html">How to install fonts from a ZIP file on Windows 11</a></li>
         <li><a href="guides/otf-vs-ttf.html">OTF vs TTF: which font file should you install?</a></li>
         <li><a href="guides/install-variable-fonts-windows.html">How to install variable fonts on Windows</a></li>
-        <li><a href="guides/remove-duplicate-fonts-windows.html">How to find and remove duplicate fonts on Windows</a></li>
+        <li><a href="guides/remove-duplicate-fonts-windows.html">How to find and remove duplicate fonts on Windows 11</a></li>
       </ul>
-    </section>
-
-    <section id="support" class="wrap section" hidden>
-      <h2>Support</h2>
-      <p class="muted">Free, and it stays free. If it saved you time, chip in any amount. No minimum.</p>
-      <div class="donate">
-        <div class="upi" hidden>
-          <p class="label">India · UPI</p>
-          <div id="upi-qr" class="qr" role="img" aria-label="UPI payment QR code"></div>
-          <a class="button upi-link" href="#">Pay with a UPI app</a>
-          <p class="muted">UPI ID: <code id="upi-id"></code></p>
-        </div>
-        <div class="kofi" hidden>
-          <p class="label">Worldwide · Ko-fi</p>
-          <p class="muted">Card or PayPal.</p>
-          <a class="button kofi-link" href="#">Support on Ko-fi</a>
-        </div>
-      </div>
     </section>
   </main>
 

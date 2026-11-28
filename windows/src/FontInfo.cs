@@ -20,6 +20,9 @@ namespace FontAutoInstaller
         public readonly bool IsItalic;
         public readonly string FamilyKey;
         public readonly string NameKey; // "Bloka-BlackItalic" and "Bloka Black Italic" both become "blokablackitalic"
+        public readonly string BaseKey; // family without optical size / width / softness words: "Fraunces 72pt Soft" -> "fraunces"
+        public readonly HashSet<string> Variants; // axes the static family name implies, e.g. opsz, wdth, SOFT
+        public readonly HashSet<string> Axes;     // axes a variable font really has (from its fvar table)
 
         // Letters and digits only, lowercase. Foundries name the OTF and TTF of one font inconsistently.
         public static string Normalize(string name)
@@ -33,8 +36,18 @@ namespace FontAutoInstaller
             @"\b(thin|hairline|extra ?light|ultra ?light|light|book|regular|normal|medium|semi ?bold|demi ?bold|bold|extra ?bold|ultra ?bold|black|heavy|italic|oblique|variable|vf)\b",
             RegexOptions.IgnoreCase);
 
-        FontInfo(string path, string family, string fullName, string style, bool hasTypoFamily, bool hasFvar)
+        // Family-name words that a variable axis can replace. "Fraunces 72pt SuperSoft" is covered by a
+        // Fraunces variable font only if that font has both an opsz and a SOFT axis.
+        static readonly KeyValuePair<string, Regex>[] AxisWords =
         {
+            new KeyValuePair<string, Regex>("opsz", new Regex(@"\b(\d+\s?pt|caption|text|display|micro|poster|subhead)\b", RegexOptions.IgnoreCase)),
+            new KeyValuePair<string, Regex>("wdth", new Regex(@"\b((semi|extra|ultra) ?)?(condensed|expanded)\b|\b(narrow|wide)\b", RegexOptions.IgnoreCase)),
+            new KeyValuePair<string, Regex>("SOFT", new Regex(@"\b(super ?)?soft\b", RegexOptions.IgnoreCase)),
+        };
+
+        FontInfo(string path, string family, string fullName, string style, bool hasTypoFamily, bool hasFvar, HashSet<string> axes)
+        {
+            Axes = axes;
             Style = style;
             IsItalic = ItalicWord.IsMatch(style) || ItalicWord.IsMatch(Path.GetFileNameWithoutExtension(path));
             FilePath = path;
@@ -52,6 +65,23 @@ namespace FontAutoInstaller
                                        : StyleWords.Replace(family, "");
             FamilyKey = Normalize(key);
             NameKey = Normalize(fullName);
+
+            Variants = new HashSet<string>();
+            foreach (var axis in AxisWords)
+            {
+                if (axis.Value.IsMatch(key)) Variants.Add(axis.Key);
+                key = axis.Value.Replace(key, "");
+            }
+            BaseKey = Normalize(key);
+        }
+
+        // True when this static font is just one instance of the given variable font.
+        public bool IsCoveredBy(FontInfo variable)
+        {
+            return !IsVariable && variable.IsVariable
+                && IsItalic == variable.IsItalic
+                && BaseKey == variable.BaseKey
+                && Variants.All(v => variable.Axes.Contains(v));
         }
 
         public static FontInfo TryRead(string path)
@@ -66,15 +96,14 @@ namespace FontAutoInstaller
                     return null;
 
                 int numTables = U16(d, 4);
-                int nameTable = -1;
-                bool hasFvar = false;
+                int nameTable = -1, fvarTable = -1;
                 for (int i = 0; i < numTables; i++)
                 {
                     int rec = 12 + 16 * i;
                     if (rec + 16 > d.Length) return null;
                     string tag = Encoding.ASCII.GetString(d, rec, 4);
                     if (tag == "name") nameTable = (int)U32(d, rec + 8);
-                    else if (tag == "fvar") hasFvar = true;
+                    else if (tag == "fvar") fvarTable = (int)U32(d, rec + 8);
                 }
                 if (nameTable < 0 || nameTable + 6 > d.Length) return null;
 
@@ -84,12 +113,28 @@ namespace FontAutoInstaller
                 string style = Get(names, 17) ?? Get(names, 2) ?? "Regular";
                 string full = Get(names, 4) ?? (family + " " + style);
 
-                return new FontInfo(path, family, full, style, typoFamily != null, hasFvar);
+                return new FontInfo(path, family, full, style, typoFamily != null, fvarTable >= 0, ReadAxes(d, fvarTable));
             }
             catch (Exception)
             {
                 return null;
             }
+        }
+
+        // fvar header: version(4) axesArrayOffset(2) reserved(2) axisCount(2) axisSize(2) ...; each axis starts with its 4-letter tag.
+        static HashSet<string> ReadAxes(byte[] d, int table)
+        {
+            var axes = new HashSet<string>();
+            if (table < 0 || table + 16 > d.Length) return axes;
+            int first = table + U16(d, table + 4);
+            int count = U16(d, table + 8), size = U16(d, table + 10);
+            for (int i = 0; i < count; i++)
+            {
+                int a = first + i * size;
+                if (size < 4 || a + 4 > d.Length) break;
+                axes.Add(Encoding.ASCII.GetString(d, a, 4));
+            }
+            return axes;
         }
 
         static Dictionary<int, string> ReadNames(byte[] d, int table)
@@ -140,10 +185,15 @@ namespace FontAutoInstaller
         //   1. If a variable version exists, install only the variable files.
         //      (An upright-only variable file never hides the static italics.)
         //   2. If the same font exists as OTF and TTF, install the OTF.
+        //   Static families named after an axis ("Fraunces 72pt Soft") count as the variable font's family.
         public static List<FontInfo> PickBest(IEnumerable<FontInfo> fonts)
         {
+            List<FontInfo> all = fonts.ToList();
+            List<FontInfo> variables = all.Where(f => f.IsVariable).ToList();
+            all.RemoveAll(f => variables.Any(v => f.IsCoveredBy(v)));
+
             var chosen = new List<FontInfo>();
-            foreach (var family in fonts.GroupBy(f => f.FamilyKey + (f.IsItalic ? "|italic" : "")))
+            foreach (var family in all.GroupBy(f => f.FamilyKey + (f.IsItalic ? "|italic" : "")))
             {
                 List<FontInfo> pool = family.Where(f => f.IsVariable).ToList();
                 if (pool.Count == 0) pool = family.ToList();
