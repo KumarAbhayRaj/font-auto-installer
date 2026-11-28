@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to find and remove duplicate fonts on Windows 11</title>
+  <meta name="description" content="Why the same font shows up twice in Illustrator or Word, where Windows keeps fonts and how to safely remove duplicate OTF and TTF copies.">
+  <link rel="canonical" href="https://kumarabhayraj.github.io/font-auto-installer/guides/remove-duplicate-fonts-windows.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to find and remove duplicate fonts on Windows 11">
+  <meta property="og:url" content="https://kumarabhayraj.github.io/font-auto-installer/guides/remove-duplicate-fonts-windows.html">
+  <meta property="og:image" content="https://kumarabhayraj.github.io/font-auto-installer/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Article", "headline": "How to find and remove duplicate fonts on Windows 11",
+        "datePublished": "2026-11-28", "dateModified": "2026-11-28",
+        "author": { "@type": "Person", "name": "Kumar Abhay Raj", "url": "https://github.com/KumarAbhayRaj" },
+        "image": "https://kumarabhayraj.github.io/font-auto-installer/og.png",
+        "mainEntityOfPage": "https://kumarabhayraj.github.io/font-auto-installer/guides/remove-duplicate-fonts-windows.html" },
+      { "@type": "BreadcrumbList", "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Font Auto Installer", "item": "https://kumarabhayraj.github.io/font-auto-installer/" },
+        { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://kumarabhayraj.github.io/font-auto-installer/guides/" },
+        { "@type": "ListItem", "position": 3, "name": "Remove duplicate fonts" } ] }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="top wrap">
+    <a class="name" href="../">Font Auto Installer</a>
+    <nav aria-label="Main"><a href="./">Guides</a><a href="https://github.com/KumarAbhayRaj/font-auto-installer">GitHub</a></nav>
+  </header>
+
+  <main class="wrap article">
+    <p class="crumbs"><a href="../">Home</a> / <a href="./">Guides</a></p>
+    <h1>How to find and remove duplicate fonts on Windows 11</h1>
+    <p class="muted">Seeing "Bold" twice in your font menu? You most likely installed the same font as both OTF and TTF, or once for you and once for all users.</p>
+
+    <h2>Where Windows keeps fonts</h2>
+    <table>
+      <tr><th>Folder</th><th>Who sees it</th></tr>
+      <tr><td><code>C:\Windows\Fonts</code></td><td>All users. Needs admin to change.</td></tr>
+      <tr><td><code>%LOCALAPPDATA%\Microsoft\Windows\Fonts</code></td><td>Only you. Paste this path in the File Explorer address bar.</td></tr>
+    </table>
+    <p>The same font can sit in both folders, or twice in one folder with different file names.</p>
+
+    <h2>Find the duplicates</h2>
+    <ol>
+      <li>Open <b>Settings › Personalization › Fonts</b> and search for the font family.</li>
+      <li>Click it. Windows lists every installed face with its file path.</li>
+      <li>Look for the same style listed twice, often one <code>.otf</code> and one <code>.ttf</code>.</li>
+    </ol>
+
+    <h2>Remove them safely</h2>
+    <ol>
+      <li>Close Illustrator, Photoshop, Word and any app that might be using the font.</li>
+      <li>Decide which copy stays. Keep the OTF, or the variable file if there is one (<a href="otf-vs-ttf.html">why</a>).</li>
+      <li>In Settings, open the font face you want to remove and click <b>Uninstall</b>. Or delete the extra file from the folder above.</li>
+      <li>Restart your design apps so their font list refreshes.</li>
+    </ol>
+    <p>If Windows says a font is in use, sign out and back in, then try again.</p>
+
+    <div class="note">
+      <p>Stop duplicates before they happen. <a href="../">Font Auto Installer</a> skips any font you already have and never installs both the OTF and TTF of the same font.</p>
+    </div>
+  </main>
+
+  <footer class="wrap foot">
+    <p><a href="../">Font Auto Installer</a> · <a href="./">All guides</a> · <a href="https://github.com/KumarAbhayRaj/font-auto-installer">GitHub</a></p>
+  </footer>
+</body>
+</html>

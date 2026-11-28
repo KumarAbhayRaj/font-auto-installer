@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OTF vs TTF: which font file should you install?</title>
+  <meta name="description" content="OTF or TTF? What the difference really is, which one to install for Illustrator, Photoshop, Figma and Word, and why you should never install both.">
+  <link rel="canonical" href="https://kumarabhayraj.github.io/font-auto-installer/guides/otf-vs-ttf.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="OTF vs TTF: which font file should you install?">
+  <meta property="og:url" content="https://kumarabhayraj.github.io/font-auto-installer/guides/otf-vs-ttf.html">
+  <meta property="og:image" content="https://kumarabhayraj.github.io/font-auto-installer/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Article", "headline": "OTF vs TTF: which font file should you install?",
+        "datePublished": "2026-11-28", "dateModified": "2026-11-28",
+        "author": { "@type": "Person", "name": "Kumar Abhay Raj", "url": "https://github.com/KumarAbhayRaj" },
+        "image": "https://kumarabhayraj.github.io/font-auto-installer/og.png",
+        "mainEntityOfPage": "https://kumarabhayraj.github.io/font-auto-installer/guides/otf-vs-ttf.html" },
+      { "@type": "FAQPage", "mainEntity": [
+        { "@type": "Question", "name": "Is OTF better than TTF?",
+          "acceptedAnswer": { "@type": "Answer", "text": "For design work, not by much. Both support ligatures and alternates in modern fonts. OTF files usually use smoother cubic curves made by the type designer, so OTF is a sensible default when a pack offers both." } },
+        { "@type": "Question", "name": "Should I install both OTF and TTF?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Installing both gives you two copies of every style in your font menu and apps may pick the wrong one. Install one format per font." } }
+      ] },
+      { "@type": "BreadcrumbList", "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Font Auto Installer", "item": "https://kumarabhayraj.github.io/font-auto-installer/" },
+        { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://kumarabhayraj.github.io/font-auto-installer/guides/" },
+        { "@type": "ListItem", "position": 3, "name": "OTF vs TTF" } ] }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="top wrap">
+    <a class="name" href="../">Font Auto Installer</a>
+    <nav aria-label="Main"><a href="./">Guides</a><a href="https://github.com/KumarAbhayRaj/font-auto-installer">GitHub</a></nav>
+  </header>
+
+  <main class="wrap article">
+    <p class="crumbs"><a href="../">Home</a> / <a href="./">Guides</a></p>
+    <h1>OTF vs TTF: which font file should you install?</h1>
+    <p class="muted">Short answer: if a pack has both, install the OTF. Never install both.</p>
+
+    <h2>What the difference really is</h2>
+    <p>Both are OpenType fonts. The file ending mostly tells you how the letter shapes are drawn inside:</p>
+    <ul>
+      <li><b>OTF</b> usually stores shapes as cubic curves, the same kind of curve you draw with the Pen tool in Illustrator. Many type designers draw in this format, so the OTF is often closest to the original.</li>
+      <li><b>TTF</b> stores shapes as quadratic curves (TrueType). These were built for screens and can carry detailed hinting for small text on older displays.</li>
+    </ul>
+    <p>Features like ligatures, alternates, small caps and multiple languages can live in either format. A modern TTF is not a "lesser" font.</p>
+
+    <h2>Which one for which app?</h2>
+    <table>
+      <tr><th>Use</th><th>Pick</th></tr>
+      <tr><td>Illustrator, Photoshop, InDesign, Figma</td><td>OTF</td></tr>
+      <tr><td>Word, PowerPoint, Canva desktop</td><td>Either works</td></tr>
+      <tr><td>Print and logos</td><td>OTF</td></tr>
+      <tr><td>Old software or games</td><td>TTF</td></tr>
+      <tr><td>Websites</td><td>Neither. Use WOFF2.</td></tr>
+    </table>
+
+    <h2>Why never install both</h2>
+    <p>Windows treats the OTF and TTF as two separate fonts. Your font menu shows every style twice, and an app may pick a different file on another PC than the one you designed with. That causes reflowed text and "missing font" warnings when you share files.</p>
+    <p>If a variable version is in the pack, it beats both. See <a href="install-variable-fonts-windows.html">how to install variable fonts</a>.</p>
+
+    <div class="note">
+      <p><a href="../">Font Auto Installer</a> makes this choice for you. When a download has the same font as OTF and TTF, it installs only the OTF, even when the foundry named the files differently.</p>
+    </div>
+  </main>
+
+  <footer class="wrap foot">
+    <p><a href="../">Font Auto Installer</a> · <a href="./">All guides</a> · <a href="https://github.com/KumarAbhayRaj/font-auto-installer">GitHub</a></p>
+  </footer>
+</body>
+</html>

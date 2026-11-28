@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to install variable fonts on Windows (and which files to pick)</title>
+  <meta name="description" content="What a variable font is, how to spot one in a Google Fonts or foundry ZIP, how to install it on Windows 11 and which apps support it.">
+  <link rel="canonical" href="https://kumarabhayraj.github.io/font-auto-installer/guides/install-variable-fonts-windows.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to install variable fonts on Windows">
+  <meta property="og:url" content="https://kumarabhayraj.github.io/font-auto-installer/guides/install-variable-fonts-windows.html">
+  <meta property="og:image" content="https://kumarabhayraj.github.io/font-auto-installer/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Article", "headline": "How to install variable fonts on Windows",
+        "datePublished": "2026-11-28", "dateModified": "2026-11-28",
+        "author": { "@type": "Person", "name": "Kumar Abhay Raj", "url": "https://github.com/KumarAbhayRaj" },
+        "image": "https://kumarabhayraj.github.io/font-auto-installer/og.png",
+        "mainEntityOfPage": "https://kumarabhayraj.github.io/font-auto-installer/guides/install-variable-fonts-windows.html" },
+      { "@type": "BreadcrumbList", "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Font Auto Installer", "item": "https://kumarabhayraj.github.io/font-auto-installer/" },
+        { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://kumarabhayraj.github.io/font-auto-installer/guides/" },
+        { "@type": "ListItem", "position": 3, "name": "Install variable fonts" } ] }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="top wrap">
+    <a class="name" href="../">Font Auto Installer</a>
+    <nav aria-label="Main"><a href="./">Guides</a><a href="https://github.com/KumarAbhayRaj/font-auto-installer">GitHub</a></nav>
+  </header>
+
+  <main class="wrap article">
+    <p class="crumbs"><a href="../">Home</a> / <a href="./">Guides</a></p>
+    <h1>How to install variable fonts on Windows</h1>
+    <p class="muted">A variable font is one file that holds a whole range of weights, from thin to black, and sometimes widths too. Install that one file instead of a dozen static ones.</p>
+
+    <h2>How to spot the variable file</h2>
+    <ul>
+      <li>A folder called <code>Variable</code> in the pack.</li>
+      <li>A file name with <code>VariableFont</code> in it, like Google Fonts' <code>Inter-VariableFont_opsz,wght.ttf</code>.</li>
+      <li>A file name with axes in brackets, like <code>[wght]</code> or <code>[wdth,wght]</code>.</li>
+    </ul>
+    <p>Google Fonts ZIPs ship the variable files at the top and a <code>static</code> folder with separate weights. You need only the top ones.</p>
+
+    <h2>Install it</h2>
+    <ol>
+      <li>Extract the ZIP (<a href="install-fonts-from-zip-windows.html">how</a>).</li>
+      <li>Right-click the variable file and choose <b>Install</b>. If there is a separate italic variable file, install that too.</li>
+      <li>Skip the <code>static</code> folder.</li>
+    </ol>
+    <p>Watch out for one trap: some packs have an upright variable file but only static italics. In that case install the variable upright file <b>and</b> the static italics, or you lose italics.</p>
+
+    <h2>Which apps support variable fonts?</h2>
+    <table>
+      <tr><th>App</th><th>Support</th></tr>
+      <tr><td>Illustrator, Photoshop, InDesign</td><td>Yes, with weight sliders</td></tr>
+      <tr><td>Figma</td><td>Yes, with sliders</td></tr>
+      <tr><td>Word, PowerPoint</td><td>Shows the named weights (Regular, Bold and so on)</td></tr>
+      <tr><td>Older apps</td><td>May show one weight only. Install the static files instead.</td></tr>
+    </table>
+    <p>Windows itself has supported variable fonts since Windows 10 (2017).</p>
+
+    <div class="note">
+      <p><a href="../">Font Auto Installer</a> spots variable fonts from the font's own data, not just the file name, installs only those, and keeps static italics when the variable file is upright only.</p>
+    </div>
+  </main>
+
+  <footer class="wrap foot">
+    <p><a href="../">Font Auto Installer</a> · <a href="./">All guides</a> · <a href="https://github.com/KumarAbhayRaj/font-auto-installer">GitHub</a></p>
+  </footer>
+</body>
+</html>

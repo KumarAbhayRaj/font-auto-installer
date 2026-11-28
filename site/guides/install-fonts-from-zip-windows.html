@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to install fonts from a ZIP file on Windows 11 (and RAR, 7Z)</title>
+  <meta name="description" content="Step by step: install fonts from a ZIP, RAR or 7Z file on Windows 11 and 10. Which files to pick, how to skip duplicates and how to do it automatically.">
+  <link rel="canonical" href="https://kumarabhayraj.github.io/font-auto-installer/guides/install-fonts-from-zip-windows.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to install fonts from a ZIP file on Windows 11">
+  <meta property="og:url" content="https://kumarabhayraj.github.io/font-auto-installer/guides/install-fonts-from-zip-windows.html">
+  <meta property="og:image" content="https://kumarabhayraj.github.io/font-auto-installer/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Article", "headline": "How to install fonts from a ZIP file on Windows 11",
+        "datePublished": "2026-11-28", "dateModified": "2026-11-28",
+        "author": { "@type": "Person", "name": "Kumar Abhay Raj", "url": "https://github.com/KumarAbhayRaj" },
+        "image": "https://kumarabhayraj.github.io/font-auto-installer/og.png",
+        "mainEntityOfPage": "https://kumarabhayraj.github.io/font-auto-installer/guides/install-fonts-from-zip-windows.html" },
+      { "@type": "BreadcrumbList", "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Font Auto Installer", "item": "https://kumarabhayraj.github.io/font-auto-installer/" },
+        { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://kumarabhayraj.github.io/font-auto-installer/guides/" },
+        { "@type": "ListItem", "position": 3, "name": "Install fonts from a ZIP file" } ] }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="top wrap">
+    <a class="name" href="../">Font Auto Installer</a>
+    <nav aria-label="Main"><a href="./">Guides</a><a href="https://github.com/KumarAbhayRaj/font-auto-installer">GitHub</a></nav>
+  </header>
+
+  <main class="wrap article">
+    <p class="crumbs"><a href="../">Home</a> / <a href="./">Guides</a></p>
+    <h1>How to install fonts from a ZIP file on Windows 11</h1>
+    <p class="muted">Most font sites hand you a ZIP. Windows can't install a font while it is still inside the archive, so you have to unpack it first. Here is the manual way, and the way that skips all of it.</p>
+
+    <h2>The manual way</h2>
+    <ol>
+      <li>Open your <b>Downloads</b> folder and right-click the ZIP. Choose <b>Extract All</b>, then <b>Extract</b>.</li>
+      <li>Open the new folder. Font packs usually contain folders like <code>OTF</code>, <code>TTF</code>, <code>Variable</code>, <code>static</code> and <code>Web</code>.</li>
+      <li>Pick one set of files (see below), select them, right-click and choose <b>Install</b>. On Windows 11 it may sit under <b>Show more options</b>.</li>
+      <li>Click through any "font is already installed" messages.</li>
+      <li>Delete the ZIP and the extracted folder.</li>
+    </ol>
+    <p>You can also drag the font files onto <b>Settings › Personalization › Fonts</b>, or double-click a single font and press <b>Install</b>.</p>
+
+    <h2>Which files should you pick?</h2>
+    <table>
+      <tr><th>Folder in the pack</th><th>Install it?</th></tr>
+      <tr><td><code>Variable</code> or files with <code>[wght]</code> / <code>VariableFont</code> in the name</td><td>Yes, if present. One file holds every weight.</td></tr>
+      <tr><td><code>OTF</code></td><td>Yes, if there is no variable version.</td></tr>
+      <tr><td><code>TTF</code></td><td>Only if there is no OTF of the same font.</td></tr>
+      <tr><td><code>Web</code> (WOFF, WOFF2, EOT)</td><td>No. These are for websites, not desktop apps.</td></tr>
+      <tr><td><code>__MACOSX</code>, files starting with <code>._</code></td><td>No. Mac leftovers, not real fonts.</td></tr>
+    </table>
+    <p>Installing both OTF and TTF of the same font puts doubles in your font menu. Read <a href="otf-vs-ttf.html">OTF vs TTF</a> for why.</p>
+
+    <h2>RAR and 7Z files</h2>
+    <p>Recent Windows 11 updates can open RAR and 7Z in File Explorer the same way as ZIP. On older versions of Windows you need a free tool like 7-Zip to extract them first. After that, the steps are the same.</p>
+
+    <h2>Install for me or for all users?</h2>
+    <p><b>Install</b> puts the font in your personal fonts folder and needs no admin rights. <b>Install for all users</b> puts it in <code>C:\Windows\Fonts</code> and needs admin rights. For design work on your own PC, <b>Install</b> is enough.</p>
+
+    <div class="note">
+      <p><b>Skip all of this.</b> <a href="../">Font Auto Installer</a> is a free app that does every step above by itself the moment a download finishes: unpacks ZIP, RAR and 7Z, picks variable over static and OTF over TTF, skips fonts you already have and moves the download to the Recycle Bin.</p>
+    </div>
+  </main>
+
+  <footer class="wrap foot">
+    <p><a href="../">Font Auto Installer</a> · <a href="./">All guides</a> · <a href="https://github.com/KumarAbhayRaj/font-auto-installer">GitHub</a></p>
+  </footer>
+</body>
+</html>

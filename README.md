@@ -6,7 +6,11 @@ A tiny Windows 11 tray app for designers. It watches your **Downloads** folder a
 
 No setup, no account, no internet, no admin rights. One 35 KB exe.
 
-**[Website](https://kumarabhayraj.github.io/font-auto-installer/)** · **[Download the latest version](../../releases/latest)**
+**[Website](https://kumarabhayraj.github.io/font-auto-installer/)** · **[Download the latest version](../../releases/latest)** · **[Font guides](https://kumarabhayraj.github.io/font-auto-installer/guides/)**
+
+[![Font Auto Installer website](docs/website.png)](https://kumarabhayraj.github.io/font-auto-installer/)
+
+Free automatic font installer for Windows 11 and 10. Install fonts from ZIP, RAR and 7Z files without unzipping, pick variable fonts over static and OTF over TTF, and stop duplicate fonts. Works with fonts from Envato Elements, Google Fonts, Creative Market, Dafont and any foundry.
 
 ---
 
