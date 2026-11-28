@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Font Auto Installer: install fonts automatically on Windows (free)</title>
-  <meta name="description" content="Free Windows app that installs fonts the moment you download them. Unzips ZIP, RAR and 7Z, picks variable over static and OTF over TTF, skips duplicates and shows what got installed. Offline, open source, no admin rights.">
+  <meta name="description" content="Free Windows app that installs fonts the second you download them. Unzips ZIP, RAR and 7Z, picks variable over static and OTF over TTF, skips duplicates and tells you what you got. No internet, no admin rights, open source.">
   <link rel="canonical" href="https://kumarabhayraj.github.io/font-auto-installer/">
   <meta name="theme-color" content="#f5f1ea">
   <meta name="author" content="Kumar Abhay Raj">
@@ -12,8 +12,8 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Font Auto Installer">
-  <meta property="og:title" content="Font Auto Installer: download a font, it's installed">
-  <meta property="og:description" content="Free Windows app that unzips and installs downloaded fonts automatically. Picks the best version, skips duplicates, shows you what you got.">
+  <meta property="og:title" content="Font Auto Installer: download a font. That's it.">
+  <meta property="og:description" content="A free Windows app that unzips and installs every font you download. Picks the right files, skips duplicates and hands you a receipt. Unzipping fonts is not your job.">
   <meta property="og:url" content="https://kumarabhayraj.github.io/font-auto-installer/">
   <meta property="og:image" content="https://kumarabhayraj.github.io/font-auto-installer/og.png">
   <meta property="og:image:width" content="1200">
@@ -56,28 +56,19 @@
       {
         "@type": "FAQPage",
         "mainEntity": [
-          { "@type": "Question", "name": "How do I install fonts automatically on Windows?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Run Font Auto Installer once. It sits in the system tray and installs every font that lands in your Downloads folder, usually within 5 seconds. No clicks needed." } },
-          { "@type": "Question", "name": "Can it install fonts straight from a ZIP, RAR or 7Z file?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. It opens ZIP, RAR and 7Z archives, including archives inside archives up to 3 levels deep, finds every OTF and TTF file and installs the best ones." } },
-          { "@type": "Question", "name": "Should I install the OTF or the TTF version of a font?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Both work in every modern app. Installing both creates duplicates in your font menu, so when a pack has the same font in both formats the app installs only the OTF." } },
-          { "@type": "Question", "name": "What is a variable font and which file should I install?",
-            "acceptedAnswer": { "@type": "Answer", "text": "A variable font is one file that holds every weight from thin to black. When a pack includes a variable version, the app installs only that file. Italics are judged separately so they are never lost." } },
-          { "@type": "Question", "name": "Does it work with fonts from Envato, Google Fonts, Creative Market and Dafont?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. It works with any site, because it only looks at what lands in your Downloads folder. It skips __MACOSX folders, web fonts and preview files." } },
-          { "@type": "Question", "name": "Will the fonts show up in Illustrator, Photoshop, Figma and Word?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Fonts are installed the same way as right-click Install, so every app sees them. Some apps need a restart to refresh their font list." } },
-          { "@type": "Question", "name": "Is Font Auto Installer safe? Does it upload my files?",
-            "acceptedAnswer": { "@type": "Answer", "text": "It never connects to the internet. There is no networking code, no tracking and no account. It runs without admin rights and the full source code is public on GitHub." } },
-          { "@type": "Question", "name": "Why does Windows say \"Windows protected your PC\"?",
-            "acceptedAnswer": { "@type": "Answer", "text": "The app is not code-signed because signing certificates cost money. Click More info, then Run anyway. You can check the file against the SHA-256 hash on the GitHub release page." } },
-          { "@type": "Question", "name": "Does it need admin rights?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. It installs fonts for your Windows user only, in your personal fonts folder, which needs no admin rights." } },
-          { "@type": "Question", "name": "Is there a Mac version?",
-            "acceptedAnswer": { "@type": "Answer", "text": "A native macOS version is in progress. The Windows version is available now." } },
-          { "@type": "Question", "name": "Is it free?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes, free for personal and commercial use under the MIT license." } }
+          {"@type":"Question","name":"How do I install fonts automatically on Windows?","acceptedAnswer":{"@type":"Answer","text":"Run Font Auto Installer once. From then on, any font that lands in Downloads is installed in about 5 seconds. You don't click anything. That's the whole trick."}},
+          {"@type":"Question","name":"Can it install fonts straight from a ZIP, RAR or 7Z file?","acceptedAnswer":{"@type":"Answer","text":"Yes. Archives, archives inside archives (up to 3 deep) and plain folders. It digs out every OTF and TTF and installs the best ones."}},
+          {"@type":"Question","name":"Should I install the OTF or the TTF version?","acceptedAnswer":{"@type":"Answer","text":"Either works in every modern app. Installing both just gives you two of everything in your font menu, so the app keeps the OTF and skips its twin. The full OTF vs TTF breakdown."}},
+          {"@type":"Question","name":"What is a variable font?","acceptedAnswer":{"@type":"Answer","text":"One file that holds every weight from Thin to Black. If a pack has one, the app installs that instead of a pile of statics. Upright and italic are judged separately, so italics never go missing. More on variable fonts."}},
+          {"@type":"Question","name":"Does it work with Envato, Google Fonts, Creative Market and Dafont?","acceptedAnswer":{"@type":"Answer","text":"Yes. It doesn't care where a font came from, only that it landed in Downloads. It skips the junk too: __MACOSX folders, web fonts and preview images."}},
+          {"@type":"Question","name":"Will fonts show up in Illustrator, Photoshop, Figma and Word?","acceptedAnswer":{"@type":"Answer","text":"Yes. It installs exactly like right-click > Install, so every app can see them. A few apps only refresh their font list after a restart."}},
+          {"@type":"Question","name":"Is it safe? Does it upload my files?","acceptedAnswer":{"@type":"Answer","text":"It never goes online. There's no networking code to begin with, no account and no tracking. It runs without admin rights and the full source is public, so you can check every line."}},
+          {"@type":"Question","name":"Why does Windows say \"Windows protected your PC\"?","acceptedAnswer":{"@type":"Answer","text":"The app isn't code-signed, because certificates cost real money and the app is free. Click More info, then Run anyway. Being careful? Good. Match the file's SHA-256 against the one on the release page."}},
+          {"@type":"Question","name":"Does it need admin rights?","acceptedAnswer":{"@type":"Answer","text":"No. Fonts go into your personal fonts folder, which never needs admin."}},
+          {"@type":"Question","name":"I missed the popup. How do I see what was installed?","acceptedAnswer":{"@type":"Answer","text":"Left-click the Aa icon in the tray. Your last 50 fonts, with dates. Click any name to copy it."}},
+          {"@type":"Question","name":"Is there a Mac version?","acceptedAnswer":{"@type":"Answer","text":"Being built. Star the GitHub repo and you'll hear when it ships."}},
+          {"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Free for personal and client work, MIT license. No trial, no Pro version waiting to ambush you. The RTX 5090 fund is optional and purely emotional."}},
+          {"@type":"Question","name":"How do I uninstall it?","acceptedAnswer":{"@type":"Answer","text":"Right-click the tray icon, untick Start with Windows, click Quit and delete the exe. Fonts it installed stay installed. No \"are you sure you want to leave?\" survey."}}
         ]
       }
     ]
@@ -99,13 +90,13 @@
 
   <main id="main">
     <section class="hero wrap">
-      <h1>Download a font.<br><em>It's installed.</em></h1>
-      <p class="lede">A tiny Windows app that watches your Downloads folder, unpacks ZIP, RAR and 7Z, installs the right files and tells you what you got.</p>
+      <h1>Download a font.<br><em>That's it.</em></h1>
+      <p class="lede">No unzipping. No right-click, Install, "already installed", Skip, Skip, Skip. It sits in your tray, catches every font that lands in Downloads and installs the right files before you've switched back to Figma.</p>
       <a class="button" href="https://github.com/KumarAbhayRaj/font-auto-installer/releases/latest/download/FontAutoInstaller.exe">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 2.3l6.5-.9v6.3H0zm7.3-1L16 0v7.7H7.3zM0 8.4h6.5v6.3L0 13.8zm7.3 0H16V16l-8.7-1.2z"/></svg>
         Download for Windows
       </a>
-      <span class="meta">Free · 50 KB · Windows 10 and 11 · Mac in progress</span>
+      <span class="meta">Free forever · 50 KB, lighter than this page's fonts · Windows 10 and 11 · Mac on the way</span>
     </section>
 
     <section class="wrap" aria-label="Demo video">
@@ -114,44 +105,46 @@
           aria-label="Screen recording: Fraunces is downloaded from Google Fonts and a few seconds later a card near the taskbar says Installed 2 fonts, Fraunces. Then Finico Sans is downloaded from Envato Elements and installed the same way"></video>
       </div>
       <ol class="chapters" aria-hidden="true">
-        <li data-from="0" data-to="5"><div class="bar"><i></i></div>Pick a font on Google Fonts</li>
-        <li data-from="5" data-to="9"><div class="bar"><i></i></div>Hit download</li>
-        <li data-from="9" data-to="15"><div class="bar"><i></i></div>It installs by itself</li>
-        <li data-from="15" data-to="21.5"><div class="bar"><i></i></div>A card tells you what you got</li>
-        <li data-from="21.5" data-to="40.9"><div class="bar"><i></i></div>Same on Envato Elements</li>
+        <li data-from="0" data-to="5"><div class="bar"><i></i></div>Find a font you'll use once</li>
+        <li data-from="5" data-to="9"><div class="bar"><i></i></div>Click download</li>
+        <li data-from="9" data-to="15"><div class="bar"><i></i></div>Do absolutely nothing</li>
+        <li data-from="15" data-to="21.5"><div class="bar"><i></i></div>Get a receipt</li>
+        <li data-from="21.5" data-to="40.9"><div class="bar"><i></i></div>Envato too. Any site, really</li>
       </ol>
     </section>
 
     <section id="how" class="wrap section">
-      <h2>Stop <em>unzipping</em> fonts.</h2>
+      <h2>Unzipping fonts is <em>not your job.</em></h2>
       <div class="cards">
-        <article><p class="big">ZIP, RAR, 7Z</p><h3>Opens everything</h3><p>Folders, single OTF or TTF files and archives inside archives, up to 3 levels deep.</p></article>
-        <article><p class="big">Variable first</p><h3>Picks the right files</h3><p>One variable file instead of 38 statics. OTF over TTF. Italics never lost.</p></article>
-        <article><p class="big">No doubles</p><h3>Skips what you have</h3><p>Fonts already on your PC are left alone. Nothing an open app uses gets replaced.</p></article>
-        <article><p class="big">Recycle Bin</p><h3>Tidies up, carefully</h3><p>The download is recycled only if it held just fonts and readmes. A pack with a PSD stays put.</p></article>
-        <article><p class="big">Never steals focus</p><h3>Stays out of your way</h3><p>Keep typing in Illustrator. Silent during fullscreen games and Do Not Disturb.</p></article>
-        <article><p class="big">~0% CPU</p><h3>Light on battery</h3><p>No polling. Windows wakes it only when a file lands. Runs in Efficiency mode.</p></article>
+        <article><p class="big">ZIP, RAR, 7Z</p><h3>Opens whatever you throw at it</h3><p>Loose OTF and TTF files, folders, even a ZIP inside a ZIP inside a folder. Foundries love nesting. It digs 3 levels deep.</p></article>
+        <article><p class="big">2, not 38</p><h3>Picks the right files</h3><p>Got a variable font in the pack? It installs that one file and skips the 36 static extras. OTF beats TTF. Italics always make the cut.</p></article>
+        <article><p class="big">No doubles</p><h3>Skips what you already have</h3><p>Your font menu stays one copy long. And nothing Illustrator is using gets swapped out mid-project.</p></article>
+        <article><p class="big">Recycle Bin</p><h3>Cleans up, carefully</h3><p>A ZIP of fonts and a license goes to the Recycle Bin, never straight to the void. A ZIP with a PSD in it stays exactly where it was.</p></article>
+        <article><p class="big">0 focus stolen</p><h3>Never interrupts</h3><p>The popup floats on top but never grabs your cursor. Gaming, presenting or on Do Not Disturb? It installs quietly and keeps the receipt for later.</p></article>
+        <article><p class="big">~0% CPU</p><h3>Sips battery</h3><p>It doesn't check the folder every few seconds. Windows taps it on the shoulder when a file lands. Runs in Efficiency mode, the green leaf in Task Manager.</p></article>
       </div>
     </section>
 
     <section class="wrap section">
       <div class="split">
         <div>
-          <h2>Forgot what you <em>downloaded?</em></h2>
-          <p class="muted">Every font gets a line in your history, its name drawn in its own typeface. Click a name to copy it, then paste it into Illustrator, Figma or Word. Left-click the tray icon any time to see your last 50.</p>
+          <h2>Downloaded <em>what</em> again?</h2>
+          <p class="muted">We've all got a "Font-Final-v2-OTF.zip" we can't place. So every install comes with a receipt: each family name drawn in its own typeface, no specimen hunting needed.</p>
+          <p class="muted">Click a name to copy it, paste it into Illustrator, Figma or Word. Missed the popup? Left-click the tray icon for your last 50.</p>
         </div>
         <img src="popup.png" width="540" height="502" loading="lazy" alt="Popup listing four installed fonts, Grento, Bloka, Calvin and Stellar, each name drawn in its own typeface">
       </div>
     </section>
 
     <section class="wrap section narrow">
-      <h2>Private by <em>design.</em></h2>
-      <p class="muted">No internet code at all. No account, no tracking, no ads. It runs as you, never as admin, and touches only your Downloads folder and your personal fonts folder. Every line is public on <a href="https://github.com/KumarAbhayRaj/font-auto-installer">GitHub</a>.</p>
-      <h3 style="margin-top:36px">Install in 30 seconds</h3>
+      <h2>It can't phone home. <em>It has no phone.</em></h2>
+      <p class="muted">There's no internet code in this app. Not "we don't sell your data". None at all. No account, no tracking, no update pings. It runs as you, never as admin, and only touches Downloads and your personal fonts folder.</p>
+      <p class="muted">Don't take my word for it. Good instinct. The code is short and every line is on <a href="https://github.com/KumarAbhayRaj/font-auto-installer">GitHub</a>.</p>
+      <h3 style="margin-top:36px">Running in 30 seconds</h3>
       <ol class="steps muted">
-        <li>Download <code>FontAutoInstaller.exe</code> and move it to a folder you'll keep, like Documents.</li>
-        <li>Double-click it. If Windows says <em>"Windows protected your PC"</em>, click <b>More info</b>, then <b>Run anyway</b>. The app isn't paid-signed.</li>
-        <li>An <b>Aa</b> icon appears near the clock, under the <b>^</b> arrow. It starts with Windows from now on.</li>
+        <li>Download <code>FontAutoInstaller.exe</code> and park it somewhere permanent, like Documents. Not Downloads, or it ends up watching itself.</li>
+        <li>Double-click it. Windows will say <em>"Windows protected your PC"</em> because code-signing certificates cost money and this app costs nothing. Click <b>More info</b>, then <b>Run anyway</b>.</li>
+        <li>A blue <b>Aa</b> shows up near the clock (peek behind the <b>^</b>). Done. It starts with Windows from now on.</li>
       </ol>
     </section>
 
@@ -160,7 +153,7 @@
        <div class="fund-main">
         <p class="label">The fundraiser nobody asked for</p>
         <h2 style="margin-bottom:12px">Help me buy my dream <em>RTX 5090.</em></h2>
-        <p class="muted">Unless NVIDIA stops making it first. The app stays free either way. Any amount, no minimum. ₹1 buys a screw.</p>
+        <p class="muted">Ideally before NVIDIA stops making it. The app stays free either way: nothing locked, no nag screens, no "Pro". But if it saved you an afternoon, ₹1 buys a screw. I'll count it, I promise.</p>
         <div class="gpu" role="progressbar" aria-label="RTX 5090 fund" aria-valuemin="0"><i></i></div>
         <div class="gpu-meta"><span><b id="raised">₹0</b> raised</span><span class="muted" id="goal-text"></span></div>
         <ul class="milestones" id="milestones"></ul>
@@ -174,7 +167,7 @@
           </div>
           <div class="kofi" hidden>
             <p class="label">Worldwide · Card or PayPal</p>
-            <p class="muted">Through Ko-fi, from any country.</p>
+            <p class="muted">Through Ko-fi. Works from anywhere a GPU ships.</p>
             <a class="button kofi-link" href="#">Chip in on Ko-fi</a>
           </div>
         </div>
@@ -182,24 +175,26 @@
     </section>
 
     <section id="faq" class="wrap section narrow">
-      <h2>Questions.</h2>
+      <h2>Fair <em>questions.</em></h2>
       <div class="faq">
-        <details><summary>How do I install fonts automatically on Windows?</summary><p>Run Font Auto Installer once. It sits in the tray and installs every font that lands in Downloads, usually within 5 seconds.</p></details>
-        <details><summary>Can it install fonts straight from a ZIP, RAR or 7Z file?</summary><p>Yes, including archives inside archives up to 3 levels deep. It finds every OTF and TTF file and installs the best ones.</p></details>
-        <details><summary>Should I install the OTF or the TTF version?</summary><p>Both work in every modern app. Installing both gives you duplicates, so the app installs only the OTF. <a href="guides/otf-vs-ttf.html">More on OTF vs TTF</a>.</p></details>
-        <details><summary>What is a variable font?</summary><p>One file that holds every weight from thin to black. When a pack has one, the app installs just that file. <a href="guides/install-variable-fonts-windows.html">More on variable fonts</a>.</p></details>
-        <details><summary>Does it work with Envato, Google Fonts, Creative Market and Dafont?</summary><p>Yes. It only looks at what lands in Downloads, so any site works. It skips __MACOSX folders, web fonts and preview files.</p></details>
-        <details><summary>Will fonts show up in Illustrator, Photoshop, Figma and Word?</summary><p>Yes. They're installed the same way as right-click Install. Some apps need a restart to refresh their font list.</p></details>
-        <details><summary>Is it safe? Does it upload my files?</summary><p>It never connects to the internet. No networking code, no tracking, no account. The source code is public.</p></details>
-        <details><summary>Does it need admin rights?</summary><p>No. Fonts are installed for your user only, which needs no admin rights.</p></details>
-        <details><summary>I missed the popup. How do I see what was installed?</summary><p>Left-click the Aa icon in the tray. It lists your last 50 installed fonts with dates. Click a name to copy it.</p></details>
-        <details><summary>Is there a Mac version?</summary><p>In progress. Star the <a href="https://github.com/KumarAbhayRaj/font-auto-installer">GitHub repo</a> to hear when it ships.</p></details>
-        <details><summary>How do I uninstall it?</summary><p>Right-click the tray icon, untick Start with Windows, click Quit and delete the exe. Fonts it installed stay installed.</p></details>
+        <details><summary>How do I install fonts automatically on Windows?</summary><p>Run Font Auto Installer once. From then on, any font that lands in Downloads is installed in about 5 seconds. You don't click anything. That's the whole trick.</p></details>
+        <details><summary>Can it install fonts straight from a ZIP, RAR or 7Z file?</summary><p>Yes. Archives, archives inside archives (up to 3 deep) and plain folders. It digs out every OTF and TTF and installs the best ones.</p></details>
+        <details><summary>Should I install the OTF or the TTF version?</summary><p>Either works in every modern app. Installing both just gives you two of everything in your font menu, so the app keeps the OTF and skips its twin. <a href="guides/otf-vs-ttf.html">The full OTF vs TTF breakdown</a>.</p></details>
+        <details><summary>What is a variable font?</summary><p>One file that holds every weight from Thin to Black. If a pack has one, the app installs that instead of a pile of statics. Upright and italic are judged separately, so italics never go missing. <a href="guides/install-variable-fonts-windows.html">More on variable fonts</a>.</p></details>
+        <details><summary>Does it work with Envato, Google Fonts, Creative Market and Dafont?</summary><p>Yes. It doesn't care where a font came from, only that it landed in Downloads. It skips the junk too: __MACOSX folders, web fonts and preview images.</p></details>
+        <details><summary>Will fonts show up in Illustrator, Photoshop, Figma and Word?</summary><p>Yes. It installs exactly like right-click > Install, so every app can see them. A few apps only refresh their font list after a restart.</p></details>
+        <details><summary>Is it safe? Does it upload my files?</summary><p>It never goes online. There's no networking code to begin with, no account and no tracking. It runs without admin rights and the full source is public, so you can check every line.</p></details>
+        <details><summary>Why does Windows say "Windows protected your PC"?</summary><p>The app isn't code-signed, because certificates cost real money and the app is free. Click More info, then Run anyway. Being careful? Good. Match the file's SHA-256 against the one on the <a href="https://github.com/KumarAbhayRaj/font-auto-installer/releases/latest">release page</a>.</p></details>
+        <details><summary>Does it need admin rights?</summary><p>No. Fonts go into your personal fonts folder, which never needs admin.</p></details>
+        <details><summary>I missed the popup. How do I see what was installed?</summary><p>Left-click the Aa icon in the tray. Your last 50 fonts, with dates. Click any name to copy it.</p></details>
+        <details><summary>Is there a Mac version?</summary><p>Being built. Star the <a href="https://github.com/KumarAbhayRaj/font-auto-installer">GitHub repo</a> and you'll hear when it ships.</p></details>
+        <details><summary>Is it really free?</summary><p>Yes. Free for personal and client work, MIT license. No trial, no Pro version waiting to ambush you. The RTX 5090 fund is optional and purely emotional.</p></details>
+        <details><summary>How do I uninstall it?</summary><p>Right-click the tray icon, untick Start with Windows, click Quit and delete the exe. Fonts it installed stay installed. No "are you sure you want to leave?" survey.</p></details>
       </div>
     </section>
 
     <section class="wrap section narrow">
-      <h2>Font <em>guides.</em></h2>
+      <h2>For the <em>font nerds.</em></h2>
       <ul class="guides">
         <li><a href="guides/install-fonts-from-zip-windows.html">How to install fonts from a ZIP file on Windows 11</a></li>
         <li><a href="guides/otf-vs-ttf.html">OTF vs TTF: which font file should you install?</a></li>
@@ -210,7 +205,7 @@
   </main>
 
   <footer class="wrap foot">
-    <p>Made by <a href="https://github.com/KumarAbhayRaj">Kumar Abhay Raj</a>, a designer tired of unzipping fonts.</p>
+    <p>Made by <a href="https://github.com/KumarAbhayRaj">Kumar Abhay Raj</a>, a designer who unzipped one font too many.</p>
     <p><a href="https://github.com/KumarAbhayRaj/font-auto-installer">Source code</a> · <a href="https://github.com/KumarAbhayRaj/font-auto-installer/releases">Releases</a> · MIT license</p>
   </footer>
 

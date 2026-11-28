@@ -14,7 +14,7 @@ const MILESTONES = [
   [0.50, "32 GB VRAM"],
   [0.75, "The die"],
   [0.95, "16-pin cable (pray)"],
-  [1.00, "Mine"]
+  [1.00, "Unboxing video"]
 ];
 
 const rupees = n => "₹" + Math.round(n).toLocaleString("en-IN");
