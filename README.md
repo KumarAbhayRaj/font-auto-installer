@@ -6,7 +6,7 @@ A tiny Windows 11 tray app for designers. It watches your **Downloads** folder a
 
 No setup, no account, no internet, no admin rights. One 35 KB exe.
 
-**[Download the latest version](../../releases/latest)**
+**[Website](https://kumarabhayraj.github.io/font-auto-installer/)** · **[Download the latest version](../../releases/latest)**
 
 ---
 
