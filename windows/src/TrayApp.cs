@@ -18,6 +18,7 @@ namespace FontAutoInstaller
         const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
         const string SettingsKey = @"Software\FontAutoInstaller";
         public const string ShowSignalName = @"Local\FontAutoInstaller.Show";
+        const string SupportUrl = "https://kumarabhayraj.github.io/font-auto-installer/#support";
 
         readonly EventWaitHandle showSignal = new EventWaitHandle(false, EventResetMode.AutoReset, ShowSignalName);
 
@@ -51,6 +52,8 @@ namespace FontAutoInstaller
             menu.Items.Add("Open log", null, delegate { OpenPath(Log.FilePath); });
             menu.Items.Add("Open installed fonts folder", null, delegate { OpenPath(FontInstaller.UserFontDir); });
             menu.Items.Add(startupItem);
+            menu.Items.Add(new ToolStripSeparator());
+            menu.Items.Add("Support the app (RTX 5090 fund)", null, delegate { OpenUrl(SupportUrl); });
             menu.Items.Add(new ToolStripSeparator());
             menu.Items.Add("Quit", null, delegate { Quit(); });
 
@@ -178,6 +181,13 @@ namespace FontAutoInstaller
                 Process.Start(path);
             }
             catch (Exception ex) { Log.Write("Could not open " + path + ": " + ex.Message); }
+        }
+
+        // Hands the link to the default browser; the app itself never goes online.
+        static void OpenUrl(string url)
+        {
+            try { Process.Start(url); }
+            catch (Exception ex) { Log.Write("Could not open " + url + ": " + ex.Message); }
         }
 
         void Quit()

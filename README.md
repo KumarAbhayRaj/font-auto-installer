@@ -12,6 +12,8 @@ No setup, no account, no internet, no admin rights. One 35 KB exe.
 
 ▶ **[Watch the 40-second demo](https://kumarabhayraj.github.io/font-auto-installer/demo.mp4)**: fonts downloaded from Google Fonts and Envato Elements, installed and announced near the taskbar, no clicks.
 
+[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-help%20me%20buy%20an%20RTX%205090-16140f?logo=kofi&logoColor=white)](https://ko-fi.com/singularenigma) [![UPI](https://img.shields.io/badge/UPI-India-2f45c8)](https://kumarabhayraj.github.io/font-auto-installer/#support)
+
 Free automatic font installer for Windows 11 and 10. Install fonts from ZIP, RAR and 7Z files without unzipping, pick variable fonts over static and OTF over TTF, and stop duplicate fonts. Works with fonts from Envato Elements, Google Fonts, Creative Market, Dafont and any foundry.
 
 ---
@@ -92,6 +94,7 @@ Left-click the **Aa** icon to see recently installed fonts. Right-click it for t
 | Open log | Text file listing every font installed or skipped. |
 | Open installed fonts folder | Where your fonts were copied. |
 | Start with Windows | Untick to stop auto-start. |
+| Support the app (RTX 5090 fund) | Opens the donation page in your browser. Optional, the app stays free. |
 | Quit | Closes the app. |
 
 ## Check a pack without installing
@@ -106,7 +109,7 @@ Prints every font found, which ones would be installed and whether the download 
 
 Read the code. It's short. Here is exactly what the app can and can't do.
 
-**It never connects to the internet.** There is no networking code at all. No updates, no analytics, no tracking, no accounts. It works fully offline.
+**It never connects to the internet.** There is no networking code at all (the one "Support" menu item just opens a page in your own browser). No updates, no analytics, no tracking, no accounts. It works fully offline.
 
 **Folders it reads or writes:**
 
