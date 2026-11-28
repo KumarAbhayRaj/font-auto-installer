@@ -72,7 +72,7 @@ p { margin: 0 0 16px; }
 /* Demo video in a screen frame */
 .screen { margin: 8px auto 0; max-width: 1080px; padding: 10px; background: #1b1a17; border-radius: 22px; }
 .screen video { width: 100%; aspect-ratio: 16 / 9; border-radius: 13px; background: #fff; }
-.chapters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 18px auto 0; max-width: 1080px; padding: 0 10px; list-style: none; }
+.chapters { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin: 18px auto 0; max-width: 1080px; padding: 0 10px; list-style: none; }
 .chapters li { font-size: 14px; color: var(--muted); }
 .chapters .bar { height: 2px; background: var(--line); border-radius: 2px; margin-bottom: 10px; overflow: hidden; }
 .chapters .bar i { display: block; height: 100%; width: 0; background: var(--ink); }

@@ -10,7 +10,7 @@ No setup, no account, no internet, no admin rights. One 35 KB exe.
 
 [![Font Auto Installer website](docs/website.png)](https://kumarabhayraj.github.io/font-auto-installer/)
 
-▶ **[Watch the 20-second demo](https://kumarabhayraj.github.io/font-auto-installer/demo.mp4)**: a font downloaded from Google Fonts, installed and announced near the taskbar, no clicks.
+▶ **[Watch the 40-second demo](https://kumarabhayraj.github.io/font-auto-installer/demo.mp4)**: fonts downloaded from Google Fonts and Envato Elements, installed and announced near the taskbar, no clicks.
 
 Free automatic font installer for Windows 11 and 10. Install fonts from ZIP, RAR and 7Z files without unzipping, pick variable fonts over static and OTF over TTF, and stop duplicate fonts. Works with fonts from Envato Elements, Google Fonts, Creative Market, Dafont and any foundry.
 
