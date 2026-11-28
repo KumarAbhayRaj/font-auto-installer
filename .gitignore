@@ -17,3 +17,6 @@ marketing/
 
 # Local editor/preview config
 .claude/
+
+# Mac build output
+mac/build/

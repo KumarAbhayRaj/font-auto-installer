@@ -1,0 +1,64 @@
+# Builds and tests the Mac app on GitHub's free macOS runners (free for public repos).
+name: Mac build
+
+on:
+  push:
+    paths: ["mac/**", ".github/workflows/mac.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: bash mac/build.sh
+
+      - name: Dry run on a ZIP of fonts the Mac already has
+        run: |
+          set -euo pipefail
+          BIN=mac/build/FontAutoInstaller.app/Contents/MacOS/FontAutoInstaller
+          T=$(mktemp -d)
+          mkdir -p "$T/pack/OTF" "$T/pack/__MACOSX"
+          cp "/System/Library/Fonts/Supplemental/Georgia.ttf" "/System/Library/Fonts/Supplemental/Georgia Bold.ttf" "$T/pack/OTF/"
+          cp "/System/Library/Fonts/Supplemental/Georgia.ttf" "$T/pack/__MACOSX/._Georgia.ttf"
+          echo "license" > "$T/pack/LICENSE.txt"
+          (cd "$T" && zip -qr pack.zip pack)
+          "$BIN" --scan "$T/pack.zip" | tee out.txt
+          grep -q "Fonts found: 2" out.txt
+          grep -q "Already installed (skip): 2" out.txt
+          grep -q "Download would go to Trash: yes" out.txt
+
+      - name: Real install of Fraunces dropped into Downloads
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          BIN=mac/build/FontAutoInstaller.app/Contents/MacOS/FontAutoInstaller
+          T=$(mktemp -d)
+          mkdir -p "$T/Fraunces"
+          curl -fsSL -o "$T/Fraunces/Fraunces[SOFT,WONK,opsz,wght].ttf" "https://github.com/google/fonts/raw/main/ofl/fraunces/Fraunces%5BSOFT,WONK,opsz,wght%5D.ttf"
+          curl -fsSL -o "$T/Fraunces/Fraunces-Italic[SOFT,WONK,opsz,wght].ttf" "https://github.com/google/fonts/raw/main/ofl/fraunces/Fraunces-Italic%5BSOFT,WONK,opsz,wght%5D.ttf"
+          (cd "$T" && zip -qr Fraunces.zip Fraunces)
+          "$BIN" --scan "$T/Fraunces.zip"
+          mkdir -p ~/Downloads
+          "$BIN" & PID=$!
+          sleep 4
+          cp "$T/Fraunces.zip" ~/Downloads/
+          sleep 15
+          kill -0 $PID   # still alive
+          kill $PID || true
+          echo "--- log"; cat ~/Library/Application\ Support/FontAutoInstaller/log.txt || true
+          echo "--- history"; cat ~/Library/Application\ Support/FontAutoInstaller/history.txt || true
+          ls ~/Library/Fonts | grep -i fraunces
+          test ! -e ~/Downloads/Fraunces.zip
+
+      - name: Zip the app
+        run: |
+          cd mac/build
+          ditto -c -k --keepParent FontAutoInstaller.app FontAutoInstaller-mac.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FontAutoInstaller-mac
+          path: mac/build/FontAutoInstaller-mac.zip
