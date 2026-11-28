@@ -170,10 +170,29 @@ Output: `windows\app\FontAutoInstaller.exe`.
 | `windows/src/FontInstaller.cs` | Per-user install and duplicate check. |
 | `windows/src/FontJob.cs` | One download from start to finish, popup rows, install history, dry run report. |
 | `windows/src/NativeMethods.cs` | Windows calls (font refresh, Recycle Bin, Efficiency mode), safe file walking, log. |
+| `mac/Sources/*.swift` | The Mac version: same files, same jobs, Swift and AppKit. |
+| `mac/build.sh` | Builds the universal (Apple Silicon + Intel) `.app` with `swiftc`. |
 
-## Mac version
+## Mac version (beta)
 
-In progress. Plan: [docs/MAC_PLAN.md](docs/MAC_PLAN.md). Code will live in `mac/`.
+A native Swift menu bar app with the same rules lives in `mac/`. It's in testing, so expect rough edges.
+
+**Build it yourself** (needs the free Command Line Tools: `xcode-select --install`):
+
+```
+git clone https://github.com/KumarAbhayRaj/font-auto-installer.git
+cd font-auto-installer
+bash mac/build.sh
+open mac/build/FontAutoInstaller.app
+```
+
+**Or grab the beta zip** from the [releases page](../../releases) and unzip it. The app isn't notarized (that needs a paid Apple account), so macOS blocks it the first time. Either run `xattr -dr com.apple.quarantine FontAutoInstaller.app` in Terminal, or try to open it once, then go to **System Settings > Privacy & Security** and click **Open Anyway**.
+
+An **Aa** appears in the menu bar. macOS asks once for access to Downloads: click Allow. Fonts go to `~/Library/Fonts`, downloads go to the Trash, history and log live in `~/Library/Application Support/FontAutoInstaller`.
+
+Check a pack without installing: `FontAutoInstaller.app/Contents/MacOS/FontAutoInstaller --scan ~/Downloads/SomeFont.zip`
+
+Original plan: [docs/MAC_PLAN.md](docs/MAC_PLAN.md).
 
 ## Requirements
 
