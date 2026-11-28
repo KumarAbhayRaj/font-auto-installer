@@ -21,7 +21,7 @@
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "Article", "headline": "How to find and remove duplicate fonts on Windows 11",
-        "datePublished": "2026-11-28", "dateModified": "2026-11-28",
+        "datePublished": "2026-11-28", "dateModified": "2026-11-29",
         "author": { "@type": "Person", "name": "Kumar Abhay Raj", "url": "https://github.com/KumarAbhayRaj" },
         "image": "https://kumarabhayraj.github.io/font-auto-installer/og.png",
         "mainEntityOfPage": "https://kumarabhayraj.github.io/font-auto-installer/guides/remove-duplicate-fonts-windows.html" },
@@ -34,15 +34,19 @@
   </script>
 </head>
 <body>
-  <header class="top wrap">
-    <a class="name" href="../">Font Auto Installer</a>
-    <nav aria-label="Main"><a href="./">Guides</a><a href="https://github.com/KumarAbhayRaj/font-auto-installer">GitHub</a></nav>
+  <header class="top">
+    <a class="name" href="../"><img src="../favicon.svg" alt="" width="26" height="26">Font Auto Installer</a>
+    <nav aria-label="Main">
+      <a class="hide-sm" href="./">Guides</a>
+      <a class="hide-sm" href="https://github.com/KumarAbhayRaj/font-auto-installer">GitHub</a>
+      <a class="pill" href="https://github.com/KumarAbhayRaj/font-auto-installer/releases/latest/download/FontAutoInstaller.exe">Download</a>
+    </nav>
   </header>
 
-  <main class="wrap article">
+  <main class="wrap article narrow">
     <p class="crumbs"><a href="../">Home</a> / <a href="./">Guides</a></p>
     <h1>How to find and remove duplicate fonts on Windows 11</h1>
-    <p class="muted">Seeing "Bold" twice in your font menu? You most likely installed the same font as both OTF and TTF, or once for you and once for all users.</p>
+    <p class="muted">Seeing "Bold" twice in your font menu? Classic. You probably installed the same font as both OTF and TTF, or once for you and once for all users. Here's the cleanup.</p>
 
     <h2>Where Windows keeps fonts</h2>
     <table>
@@ -50,7 +54,7 @@
       <tr><td><code>C:\Windows\Fonts</code></td><td>All users. Needs admin to change.</td></tr>
       <tr><td><code>%LOCALAPPDATA%\Microsoft\Windows\Fonts</code></td><td>Only you. Paste this path in the File Explorer address bar.</td></tr>
     </table>
-    <p>The same font can sit in both folders, or twice in one folder with different file names.</p>
+    <p>The same font can live in both folders, or twice in one folder under two different file names.</p>
 
     <h2>Find the duplicates</h2>
     <ol>
@@ -61,15 +65,15 @@
 
     <h2>Remove them safely</h2>
     <ol>
-      <li>Close Illustrator, Photoshop, Word and any app that might be using the font.</li>
+      <li>Close Illustrator, Photoshop, Word and anything else that might be holding on to the font.</li>
       <li>Decide which copy stays. Keep the OTF, or the variable file if there is one (<a href="otf-vs-ttf.html">why</a>).</li>
       <li>In Settings, open the font face you want to remove and click <b>Uninstall</b>. Or delete the extra file from the folder above.</li>
       <li>Restart your design apps so their font list refreshes.</li>
     </ol>
-    <p>If Windows says a font is in use, sign out and back in, then try again.</p>
+    <p>Windows says the font is in use? Sign out, sign back in, try again. Fonts are clingy.</p>
 
     <div class="note">
-      <p>Stop duplicates before they happen. <a href="../">Font Auto Installer</a> skips any font you already have and never installs both the OTF and TTF of the same font.</p>
+      <p>Prevention beats cleanup. <a href="../">Font Auto Installer</a> skips any font you already have and never installs the OTF and TTF of the same font.</p>
     </div>
   </main>
 

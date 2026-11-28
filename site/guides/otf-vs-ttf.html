@@ -21,7 +21,7 @@
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "Article", "headline": "OTF vs TTF: which font file should you install?",
-        "datePublished": "2026-11-28", "dateModified": "2026-11-28",
+        "datePublished": "2026-11-28", "dateModified": "2026-11-29",
         "author": { "@type": "Person", "name": "Kumar Abhay Raj", "url": "https://github.com/KumarAbhayRaj" },
         "image": "https://kumarabhayraj.github.io/font-auto-installer/og.png",
         "mainEntityOfPage": "https://kumarabhayraj.github.io/font-auto-installer/guides/otf-vs-ttf.html" },
@@ -40,23 +40,27 @@
   </script>
 </head>
 <body>
-  <header class="top wrap">
-    <a class="name" href="../">Font Auto Installer</a>
-    <nav aria-label="Main"><a href="./">Guides</a><a href="https://github.com/KumarAbhayRaj/font-auto-installer">GitHub</a></nav>
+  <header class="top">
+    <a class="name" href="../"><img src="../favicon.svg" alt="" width="26" height="26">Font Auto Installer</a>
+    <nav aria-label="Main">
+      <a class="hide-sm" href="./">Guides</a>
+      <a class="hide-sm" href="https://github.com/KumarAbhayRaj/font-auto-installer">GitHub</a>
+      <a class="pill" href="https://github.com/KumarAbhayRaj/font-auto-installer/releases/latest/download/FontAutoInstaller.exe">Download</a>
+    </nav>
   </header>
 
-  <main class="wrap article">
+  <main class="wrap article narrow">
     <p class="crumbs"><a href="../">Home</a> / <a href="./">Guides</a></p>
     <h1>OTF vs TTF: which font file should you install?</h1>
-    <p class="muted">Short answer: if a pack has both, install the OTF. Never install both.</p>
+    <p class="muted">Short answer: if the pack has both, install the OTF. Never both. The long answer is below, for the curious and the argumentative.</p>
 
-    <h2>What the difference really is</h2>
-    <p>Both are OpenType fonts. The file ending mostly tells you how the letter shapes are drawn inside:</p>
+    <h2>What's actually different</h2>
+    <p>Both are OpenType fonts. The file ending mostly tells you how the letters are drawn inside:</p>
     <ul>
-      <li><b>OTF</b> usually stores shapes as cubic curves, the same kind of curve you draw with the Pen tool in Illustrator. Many type designers draw in this format, so the OTF is often closest to the original.</li>
-      <li><b>TTF</b> stores shapes as quadratic curves (TrueType). These were built for screens and can carry detailed hinting for small text on older displays.</li>
+      <li><b>OTF</b> usually stores shapes as cubic curves, the same curves you pull with Illustrator's Pen tool. Plenty of type designers draw this way, so the OTF tends to be closest to their original.</li>
+      <li><b>TTF</b> stores shapes as quadratic curves (TrueType). They were built for screens and can carry detailed hinting for tiny text on older displays.</li>
     </ul>
-    <p>Features like ligatures, alternates, small caps and multiple languages can live in either format. A modern TTF is not a "lesser" font.</p>
+    <p>Ligatures, alternates, small caps and extra languages work in either. A modern TTF is not a lesser font. It's just a different file.</p>
 
     <h2>Which one for which app?</h2>
     <table>
@@ -69,11 +73,11 @@
     </table>
 
     <h2>Why never install both</h2>
-    <p>Windows treats the OTF and TTF as two separate fonts. Your font menu shows every style twice, and an app may pick a different file on another PC than the one you designed with. That causes reflowed text and "missing font" warnings when you share files.</p>
-    <p>If a variable version is in the pack, it beats both. See <a href="install-variable-fonts-windows.html">how to install variable fonts</a>.</p>
+    <p>Windows treats the OTF and the TTF as two separate fonts. So your font menu shows every style twice, and a colleague's PC might grab the other file. That's how you get reflowed text and "missing font" warnings two days before a deadline.</p>
+    <p>Got a variable version in the pack? It beats both. Here's <a href="install-variable-fonts-windows.html">how to install variable fonts</a>.</p>
 
     <div class="note">
-      <p><a href="../">Font Auto Installer</a> makes this choice for you. When a download has the same font as OTF and TTF, it installs only the OTF, even when the foundry named the files differently.</p>
+      <p><a href="../">Font Auto Installer</a> settles this for you. Same font in OTF and TTF? It installs the OTF and skips the twin, even when the foundry named the two files differently.</p>
     </div>
   </main>
 

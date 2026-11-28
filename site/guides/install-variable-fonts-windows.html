@@ -21,7 +21,7 @@
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "Article", "headline": "How to install variable fonts on Windows",
-        "datePublished": "2026-11-28", "dateModified": "2026-11-28",
+        "datePublished": "2026-11-28", "dateModified": "2026-11-29",
         "author": { "@type": "Person", "name": "Kumar Abhay Raj", "url": "https://github.com/KumarAbhayRaj" },
         "image": "https://kumarabhayraj.github.io/font-auto-installer/og.png",
         "mainEntityOfPage": "https://kumarabhayraj.github.io/font-auto-installer/guides/install-variable-fonts-windows.html" },
@@ -34,15 +34,19 @@
   </script>
 </head>
 <body>
-  <header class="top wrap">
-    <a class="name" href="../">Font Auto Installer</a>
-    <nav aria-label="Main"><a href="./">Guides</a><a href="https://github.com/KumarAbhayRaj/font-auto-installer">GitHub</a></nav>
+  <header class="top">
+    <a class="name" href="../"><img src="../favicon.svg" alt="" width="26" height="26">Font Auto Installer</a>
+    <nav aria-label="Main">
+      <a class="hide-sm" href="./">Guides</a>
+      <a class="hide-sm" href="https://github.com/KumarAbhayRaj/font-auto-installer">GitHub</a>
+      <a class="pill" href="https://github.com/KumarAbhayRaj/font-auto-installer/releases/latest/download/FontAutoInstaller.exe">Download</a>
+    </nav>
   </header>
 
-  <main class="wrap article">
+  <main class="wrap article narrow">
     <p class="crumbs"><a href="../">Home</a> / <a href="./">Guides</a></p>
     <h1>How to install variable fonts on Windows</h1>
-    <p class="muted">A variable font is one file that holds a whole range of weights, from thin to black, and sometimes widths too. Install that one file instead of a dozen static ones.</p>
+    <p class="muted">A variable font is one file that holds a whole range of weights, from Thin to Black, sometimes widths too. One file instead of a dozen. Here's how to find it, install it and keep your italics.</p>
 
     <h2>How to spot the variable file</h2>
     <ul>
@@ -50,15 +54,15 @@
       <li>A file name with <code>VariableFont</code> in it, like Google Fonts' <code>Inter-VariableFont_opsz,wght.ttf</code>.</li>
       <li>A file name with axes in brackets, like <code>[wght]</code> or <code>[wdth,wght]</code>.</li>
     </ul>
-    <p>Google Fonts ZIPs ship the variable files at the top and a <code>static</code> folder with separate weights. You need only the top ones.</p>
+    <p>Google Fonts ZIPs put the variable files up top and a <code>static</code> folder of separate weights below. You only need the top ones. Fraunces, for example, ships 2 variable files and 36 statics. You need the 2.</p>
 
     <h2>Install it</h2>
     <ol>
       <li>Extract the ZIP (<a href="install-fonts-from-zip-windows.html">how</a>).</li>
       <li>Right-click the variable file and choose <b>Install</b>. If there is a separate italic variable file, install that too.</li>
-      <li>Skip the <code>static</code> folder.</li>
+      <li>Skip the <code>static</code> folder. It's a backup for old software.</li>
     </ol>
-    <p>Watch out for one trap: some packs have an upright variable file but only static italics. In that case install the variable upright file <b>and</b> the static italics, or you lose italics.</p>
+    <p>One trap: some packs include an upright variable file but only static italics. Install the variable upright <b>and</b> the static italics, or your italics quietly disappear.</p>
 
     <h2>Which apps support variable fonts?</h2>
     <table>
@@ -68,10 +72,10 @@
       <tr><td>Word, PowerPoint</td><td>Shows the named weights (Regular, Bold and so on)</td></tr>
       <tr><td>Older apps</td><td>May show one weight only. Install the static files instead.</td></tr>
     </table>
-    <p>Windows itself has supported variable fonts since Windows 10 (2017).</p>
+    <p>Windows itself has handled variable fonts since Windows 10, back in 2017. Your PC is ready even if your old apps aren't.</p>
 
     <div class="note">
-      <p><a href="../">Font Auto Installer</a> spots variable fonts from the font's own data, not just the file name, installs only those, and keeps static italics when the variable file is upright only.</p>
+      <p><a href="../">Font Auto Installer</a> spots variable fonts from the font's own data, not just the file name. It installs only those, skips statics named after the variable axes (like <code>Fraunces 72pt Soft</code>) and keeps static italics when the variable file is upright only.</p>
     </div>
   </main>
 

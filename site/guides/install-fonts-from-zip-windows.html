@@ -21,7 +21,7 @@
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "Article", "headline": "How to install fonts from a ZIP file on Windows 11",
-        "datePublished": "2026-11-28", "dateModified": "2026-11-28",
+        "datePublished": "2026-11-28", "dateModified": "2026-11-29",
         "author": { "@type": "Person", "name": "Kumar Abhay Raj", "url": "https://github.com/KumarAbhayRaj" },
         "image": "https://kumarabhayraj.github.io/font-auto-installer/og.png",
         "mainEntityOfPage": "https://kumarabhayraj.github.io/font-auto-installer/guides/install-fonts-from-zip-windows.html" },
@@ -34,45 +34,49 @@
   </script>
 </head>
 <body>
-  <header class="top wrap">
-    <a class="name" href="../">Font Auto Installer</a>
-    <nav aria-label="Main"><a href="./">Guides</a><a href="https://github.com/KumarAbhayRaj/font-auto-installer">GitHub</a></nav>
+  <header class="top">
+    <a class="name" href="../"><img src="../favicon.svg" alt="" width="26" height="26">Font Auto Installer</a>
+    <nav aria-label="Main">
+      <a class="hide-sm" href="./">Guides</a>
+      <a class="hide-sm" href="https://github.com/KumarAbhayRaj/font-auto-installer">GitHub</a>
+      <a class="pill" href="https://github.com/KumarAbhayRaj/font-auto-installer/releases/latest/download/FontAutoInstaller.exe">Download</a>
+    </nav>
   </header>
 
-  <main class="wrap article">
+  <main class="wrap article narrow">
     <p class="crumbs"><a href="../">Home</a> / <a href="./">Guides</a></p>
     <h1>How to install fonts from a ZIP file on Windows 11</h1>
-    <p class="muted">Most font sites hand you a ZIP. Windows can't install a font while it is still inside the archive, so you have to unpack it first. Here is the manual way, and the way that skips all of it.</p>
+    <p class="muted">Every font site hands you a ZIP, and Windows won't install a font that's still inside one. So you unpack it, dig through five folders and click Skip a lot. Here's how to do it properly by hand, and how to never do it again.</p>
 
-    <h2>The manual way</h2>
+    <h2>The manual way (2 minutes, every single time)</h2>
     <ol>
-      <li>Open your <b>Downloads</b> folder and right-click the ZIP. Choose <b>Extract All</b>, then <b>Extract</b>.</li>
-      <li>Open the new folder. Font packs usually contain folders like <code>OTF</code>, <code>TTF</code>, <code>Variable</code>, <code>static</code> and <code>Web</code>.</li>
-      <li>Pick one set of files (see below), select them, right-click and choose <b>Install</b>. On Windows 11 it may sit under <b>Show more options</b>.</li>
-      <li>Click through any "font is already installed" messages.</li>
-      <li>Delete the ZIP and the extracted folder.</li>
+      <li>Open <b>Downloads</b>, right-click the ZIP and choose <b>Extract All</b>, then <b>Extract</b>.</li>
+      <li>Open the new folder and meet the family: <code>OTF</code>, <code>TTF</code>, <code>Variable</code>, <code>static</code> and <code>Web</code>. Usually all of them.</li>
+      <li>Pick one set (the table below tells you which), select the files, right-click and choose <b>Install</b>. On Windows 11 it may be hiding under <b>Show more options</b>.</li>
+      <li>Click through the "font is already installed" warnings. Yes, all of them.</li>
+      <li>Delete the ZIP and the extracted folder. Or don't, and let Downloads turn into an archaeology site.</li>
     </ol>
-    <p>You can also drag the font files onto <b>Settings › Personalization › Fonts</b>, or double-click a single font and press <b>Install</b>.</p>
+    <p>Shortcuts: drag the font files onto <b>Settings › Personalization › Fonts</b>, or double-click a single font and press <b>Install</b>.</p>
 
     <h2>Which files should you pick?</h2>
     <table>
       <tr><th>Folder in the pack</th><th>Install it?</th></tr>
-      <tr><td><code>Variable</code> or files with <code>[wght]</code> / <code>VariableFont</code> in the name</td><td>Yes, if present. One file holds every weight.</td></tr>
-      <tr><td><code>OTF</code></td><td>Yes, if there is no variable version.</td></tr>
-      <tr><td><code>TTF</code></td><td>Only if there is no OTF of the same font.</td></tr>
-      <tr><td><code>Web</code> (WOFF, WOFF2, EOT)</td><td>No. These are for websites, not desktop apps.</td></tr>
-      <tr><td><code>__MACOSX</code>, files starting with <code>._</code></td><td>No. Mac leftovers, not real fonts.</td></tr>
+      <tr><td><code>Variable</code> or files with <code>[wght]</code> / <code>VariableFont</code> in the name</td><td>Yes, if it's there. One file, every weight.</td></tr>
+      <tr><td><code>OTF</code></td><td>Yes, if there's no variable version.</td></tr>
+      <tr><td><code>TTF</code></td><td>Only if there's no OTF of the same font.</td></tr>
+      <tr><td><code>Web</code> (WOFF, WOFF2, EOT)</td><td>No. Those are for websites. Your design apps can't use them.</td></tr>
+      <tr><td><code>__MACOSX</code>, files starting with <code>._</code></td><td>No. Mac packing leftovers. Not fonts, just ghosts.</td></tr>
     </table>
-    <p>Installing both OTF and TTF of the same font puts doubles in your font menu. Read <a href="otf-vs-ttf.html">OTF vs TTF</a> for why.</p>
+    <p>Install the OTF and the TTF of the same font and you get two of everything in your font menu. <a href="otf-vs-ttf.html">OTF vs TTF</a> explains why that bites you later.</p>
 
     <h2>RAR and 7Z files</h2>
-    <p>Recent Windows 11 updates can open RAR and 7Z in File Explorer the same way as ZIP. On older versions of Windows you need a free tool like 7-Zip to extract them first. After that, the steps are the same.</p>
+    <p>Recent Windows 11 updates open RAR and 7Z in File Explorer just like ZIP. On older builds, grab a free extractor like 7-Zip first. After that, same steps.</p>
 
-    <h2>Install for me or for all users?</h2>
-    <p><b>Install</b> puts the font in your personal fonts folder and needs no admin rights. <b>Install for all users</b> puts it in <code>C:\Windows\Fonts</code> and needs admin rights. For design work on your own PC, <b>Install</b> is enough.</p>
+    <h2>Install, or Install for all users?</h2>
+    <p><b>Install</b> puts the font in your personal fonts folder. No admin needed. <b>Install for all users</b> drops it in <code>C:\Windows\Fonts</code> and asks for admin. On your own PC, plain <b>Install</b> is all you need.</p>
 
     <div class="note">
-      <p><b>Skip all of this.</b> <a href="../">Font Auto Installer</a> is a free app that does every step above by itself the moment a download finishes: unpacks ZIP, RAR and 7Z, picks variable over static and OTF over TTF, skips fonts you already have and moves the download to the Recycle Bin.</p>
+      <p><b>Or skip this whole page.</b> <a href="../">Font Auto Installer</a> does every step above by itself the second a download finishes. It unpacks ZIP, RAR and 7Z, picks variable over static and OTF over TTF, skips fonts you already have and sends the download to the Recycle Bin. Free, 50 KB, no internet.</p>
     </div>
   </main>
 
