@@ -110,15 +110,17 @@ th { font-weight: 600; }
 .guides a:hover { text-decoration: underline; }
 
 /* GPU fund */
-.fund { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 40px; }
+.fund { display: grid; grid-template-columns: 1fr 260px; gap: 56px; align-items: start; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 48px; }
+.fund h2 { font-size: clamp(34px, 4.4vw, 56px); }
 .gpu { margin: 28px 0 10px; height: 38px; background: var(--paper-2); border-radius: 8px; overflow: hidden; position: relative; }
 .gpu i { position: absolute; inset: 0 auto 0 0; width: 0; background: repeating-linear-gradient(90deg, var(--ink) 0 10px, #2b2924 10px 12px); transition: width 1.2s ease; }
 .gpu-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 15px; }
 .gpu-meta b { font-family: var(--serif); font-weight: 500; font-size: 22px; }
 .milestones { display: flex; justify-content: space-between; gap: 8px; list-style: none; padding: 0; margin: 14px 0 0; font: 12px var(--mono); color: var(--muted); }
 .milestones li.done { color: var(--ink); }
-.donate { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; margin-top: 36px; }
-.qr { width: 180px; height: 180px; padding: 10px; background: #fff; border: 1px solid var(--line); border-radius: 10px; margin: 8px 0 14px; }
+.donate { display: grid; gap: 28px; padding-left: 40px; border-left: 1px solid var(--line); }
+.donate p { margin-bottom: 0; }
+.qr { width: 124px; height: 124px; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: 10px; margin: 8px 0 14px; }
 .qr svg { width: 100%; height: 100%; display: block; }
 .upi-link { display: none; }
 
@@ -144,7 +146,8 @@ th { font-weight: 600; }
   .screen video { border-radius: 10px; }
   .chapters { grid-template-columns: repeat(2, 1fr); }
   .cards, .split { grid-template-columns: 1fr; }
-  .fund { padding: 24px; }
+  .fund { grid-template-columns: 1fr; gap: 32px; padding: 24px; }
+  .donate { padding-left: 0; border-left: 0; padding-top: 28px; border-top: 1px solid var(--line); }
   .milestones li:nth-child(even) { display: none; }
   .upi-link { display: inline-flex; }
 }

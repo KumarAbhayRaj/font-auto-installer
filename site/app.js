@@ -3,7 +3,7 @@ const DONATE = {
   upiId: "singularenigma@ptyes",
   upiName: "Kumar Abhay Raj",
   kofiUrl: "",        // e.g. "https://ko-fi.com/yourname"
-  goal: 300000,       // RTX 5090 price in rupees
+  goal: 600000,       // RTX 5090 price in rupees (cheapest Indian listing ~5.8 lakh, Nov 2026)
   raised: 0           // update by hand when money comes in
 };
 
