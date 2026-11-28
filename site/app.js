@@ -1,6 +1,6 @@
 // Donation settings. Fill these in; the fund section stays hidden while both links are empty.
 const DONATE = {
-  upiId: "",          // e.g. "yourname@okaxis" (avoid one that contains your phone number)
+  upiId: "singularenigma@ptyes",
   upiName: "Kumar Abhay Raj",
   kofiUrl: "",        // e.g. "https://ko-fi.com/yourname"
   goal: 300000,       // RTX 5090 price in rupees
