@@ -125,7 +125,13 @@ th { font-weight: 600; }
 .milestones li.done { color: var(--ink); }
 .donate { display: grid; gap: 28px; padding-left: 40px; border-left: 1px solid var(--line); }
 .donate p { margin-bottom: 0; }
-.qr { width: 124px; height: 124px; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: 10px; margin: 8px 0 14px; }
+.pay { display: grid; justify-items: start; gap: 10px; }
+.pay .label { margin: 0 0 2px; }
+.pay .hint { margin: 0; font-size: 14px; color: var(--muted); }
+.pay-id { display: grid; gap: 4px; margin: 4px 0 0; font-size: 12.5px; color: var(--muted); }
+.pay-id code { font-size: 13px; color: var(--ink); padding: 3px 7px; justify-self: start; }
+.button.small { padding: 10px 18px; font-size: 15px; }
+.qr { width: 124px; height: 124px; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
 .qr svg { width: 100%; height: 100%; display: block; }
 .upi-link { display: none; }
 
@@ -155,5 +161,6 @@ th { font-weight: 600; }
   .donate { padding-left: 0; border-left: 0; padding-top: 28px; border-top: 1px solid var(--line); }
   .milestones li:nth-child(even) { display: none; }
   .upi-link { display: inline-flex; }
+  .upi .hint { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .gpu i { transition: none; } }

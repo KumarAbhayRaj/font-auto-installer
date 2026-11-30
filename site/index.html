@@ -168,16 +168,17 @@
         <ul class="milestones" id="milestones"></ul>
        </div>
         <div class="donate">
-          <div class="upi" hidden>
-            <p class="label">India · UPI</p>
+          <div class="upi pay" hidden>
+            <p class="label">From India</p>
             <div id="upi-qr" class="qr" role="img" aria-label="UPI payment QR code"></div>
-            <a class="button upi-link" href="#">Pay with a UPI app</a>
-            <p class="muted">UPI ID: <code id="upi-id"></code></p>
+            <a class="button small upi-link" href="#">Open UPI app</a>
+            <p class="hint">Scan with any UPI app</p>
+            <p class="pay-id"><span>UPI ID</span><code id="upi-id"></code></p>
           </div>
-          <div class="kofi" hidden>
-            <p class="label">Worldwide · Card or PayPal</p>
-            <p class="muted">Through Ko-fi. Works from anywhere a GPU ships.</p>
-            <a class="button kofi-link" data-goatcounter-click="kofi" data-goatcounter-title="Ko-fi" href="#">Chip in on Ko-fi</a>
+          <div class="kofi pay" hidden>
+            <p class="label">From outside India</p>
+            <p class="hint">Card or PayPal</p>
+            <a class="button small kofi-link" data-goatcounter-click="kofi" data-goatcounter-title="Ko-fi" href="#">Donate on Ko-fi</a>
           </div>
         </div>
       </div>
