@@ -59,6 +59,7 @@ p { margin: 0 0 16px; }
 
 /* Hero */
 .hero { text-align: center; padding-top: 88px; padding-bottom: 40px; }
+.hero h1 { line-height: 1.12; }
 .hero .lede { font-size: 20px; color: var(--muted); max-width: 30em; margin: 24px auto 32px; }
 .button {
   display: inline-flex; align-items: center; gap: 10px;
