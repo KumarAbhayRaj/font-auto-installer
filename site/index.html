@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Font Auto Installer: install fonts automatically on Windows (free)</title>
-  <meta name="description" content="Free Windows app that installs fonts the second you download them. Unzips ZIP, RAR and 7Z, picks variable over static and OTF over TTF, skips duplicates and tells you what you got. No internet, no admin rights, open source.">
+  <title>Font Auto Installer: install fonts automatically on Windows and Mac (free)</title>
+  <meta name="description" content="Free Windows and Mac app that installs fonts the second you download them. Unzips ZIP, RAR and 7Z, picks variable over static and OTF over TTF, skips duplicates and tells you what you got. No internet, no admin rights, open source.">
   <link rel="canonical" href="https://kumarabhayraj.github.io/font-auto-installer/">
   <meta name="theme-color" content="#f5f1ea">
   <meta name="author" content="Kumar Abhay Raj">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Font Auto Installer">
   <meta property="og:title" content="Font Auto Installer: download a font. That's it.">
-  <meta property="og:description" content="A free Windows app that unzips and installs every font you download. Picks the right files, skips duplicates and hands you a receipt. Unzipping fonts is not your job.">
+  <meta property="og:description" content="A free Windows and Mac app that unzips and installs every font you download. Picks the right files, skips duplicates and hands you a receipt. Unzipping fonts is not your job.">
   <meta property="og:url" content="https://kumarabhayraj.github.io/font-auto-installer/">
   <meta property="og:image" content="https://kumarabhayraj.github.io/font-auto-installer/og.png">
   <meta property="og:image:width" content="1200">
@@ -40,16 +40,16 @@
         "name": "Font Auto Installer",
         "applicationCategory": "DesignApplication",
         "applicationSubCategory": "Font manager",
-        "operatingSystem": "Windows 10, Windows 11",
-        "description": "Watches your Downloads folder and installs new fonts automatically from ZIP, RAR, 7Z, folders and single OTF or TTF files. Picks variable fonts over static and OTF over TTF, skips duplicates and moves the download to the Recycle Bin.",
+        "operatingSystem": "Windows 10, Windows 11, macOS 13+",
+        "description": "Watches your Downloads folder and installs new fonts automatically from ZIP, RAR, 7Z, folders and single OTF or TTF files. Picks variable fonts over static and OTF over TTF, skips duplicates and moves the download to the Recycle Bin or Trash.",
         "url": "https://kumarabhayraj.github.io/font-auto-installer/",
         "downloadUrl": "https://github.com/KumarAbhayRaj/font-auto-installer/releases/latest/download/FontAutoInstaller.exe",
         "screenshot": "https://kumarabhayraj.github.io/font-auto-installer/popup.png",
-        "softwareVersion": "1.1.3",
+        "softwareVersion": "1.2.0",
         "fileSize": "50KB",
         "isAccessibleForFree": true,
         "license": "https://opensource.org/licenses/MIT",
-        "keywords": "font installer, auto install fonts, install fonts from zip, install fonts windows 11, font manager, variable fonts, otf vs ttf",
+        "keywords": "font installer, auto install fonts, install fonts from zip, install fonts windows 11, install fonts mac, font manager, variable fonts, otf vs ttf",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
         "author": { "@type": "Person", "name": "Kumar Abhay Raj", "url": "https://github.com/KumarAbhayRaj" }
       },
@@ -65,10 +65,11 @@
           {"@type":"Question","name":"Is it safe? Does it upload my files?","acceptedAnswer":{"@type":"Answer","text":"It never goes online. There's no networking code to begin with, no account and no tracking. It runs without admin rights and the full source is public, so you can check every line."}},
           {"@type":"Question","name":"Why does Windows say \"Windows protected your PC\"?","acceptedAnswer":{"@type":"Answer","text":"The app isn't code-signed, because certificates cost real money and the app is free. Click More info, then Run anyway. Being careful? Good. Match the file's SHA-256 against the one on the release page."}},
           {"@type":"Question","name":"Does it need admin rights?","acceptedAnswer":{"@type":"Answer","text":"No. Fonts go into your personal fonts folder, which never needs admin."}},
-          {"@type":"Question","name":"I missed the popup. How do I see what was installed?","acceptedAnswer":{"@type":"Answer","text":"Left-click the Aa icon in the tray. Your last 50 fonts, with dates. Click any name to copy it."}},
-          {"@type":"Question","name":"Is there a Mac version?","acceptedAnswer":{"@type":"Answer","text":"Being built. Star the GitHub repo and you'll hear when it ships."}},
+          {"@type":"Question","name":"I missed the popup. How do I see what was installed?","acceptedAnswer":{"@type":"Answer","text":"Click the Aa icon in the tray (Windows) or menu bar (Mac). Your last 50 fonts, with dates. Click any name to copy it."}},
+          {"@type":"Question","name":"Is there a Mac version?","acceptedAnswer":{"@type":"Answer","text":"Yes. A native menu bar app for macOS 13 and newer, on Apple Silicon and Intel. Same rules, same receipt card, and it follows dark mode."}},
+          {"@type":"Question","name":"Why does my Mac say it can't verify the app?","acceptedAnswer":{"@type":"Answer","text":"Apple wants $99 a year to notarize apps, and this one is free. Click Done, open System Settings > Privacy & Security, scroll down and click Open Anyway. You only do it once."}},
           {"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Free for personal and client work, MIT license. No trial, no Pro version waiting to ambush you. The RTX 5090 fund is optional and purely emotional."}},
-          {"@type":"Question","name":"How do I uninstall it?","acceptedAnswer":{"@type":"Answer","text":"Right-click the tray icon, untick Start with Windows, click Quit and delete the exe. Fonts it installed stay installed. No \"are you sure you want to leave?\" survey."}}
+          {"@type":"Question","name":"How do I uninstall it?","acceptedAnswer":{"@type":"Answer","text":"Windows: right-click the tray icon, untick Start with Windows, click Quit and delete the exe. Mac: click the menu bar icon, untick Start at login, click Quit and drag the app to the Trash. Fonts it installed stay installed. No \"are you sure you want to leave?\" survey."}}
         ]
       }
     ]
@@ -85,19 +86,19 @@
       <a class="hide-sm" href="#how">How it works</a>
       <a class="hide-sm" href="#faq">FAQ</a>
       <a class="hide-sm" href="guides/">Guides</a>
-      <a class="pill" data-goatcounter-click="download-exe-header" data-goatcounter-title="Download (header)" href="https://github.com/KumarAbhayRaj/font-auto-installer/releases/latest/download/FontAutoInstaller.exe">Download</a>
+      <a class="pill" id="dl-pill" data-goatcounter-click="download-exe-header" data-goatcounter-title="Download (header)" href="https://github.com/KumarAbhayRaj/font-auto-installer/releases/latest/download/FontAutoInstaller.exe">Download</a>
     </nav>
   </header>
 
   <main id="main">
     <section class="hero wrap">
       <h1>Download a font.<br><em>That's it.</em></h1>
-      <p class="lede">No unzipping. No right-click, Install, "already installed", Skip, Skip, Skip. It sits in your tray, catches every font that lands in Downloads and installs the right files before you've switched back to Figma.</p>
-      <a class="button" data-goatcounter-click="download-exe-hero" data-goatcounter-title="Download (hero)" href="https://github.com/KumarAbhayRaj/font-auto-installer/releases/latest/download/FontAutoInstaller.exe">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 2.3l6.5-.9v6.3H0zm7.3-1L16 0v7.7H7.3zM0 8.4h6.5v6.3L0 13.8zm7.3 0H16V16l-8.7-1.2z"/></svg>
-        Download for Windows
-      </a>
-      <span class="meta">Free forever · 50 KB, lighter than this page's fonts · Windows 10 and 11 · Mac on the way</span>
+      <p class="lede">No unzipping. No right-click, Install, "already installed", Skip, Skip, Skip. It sits in your tray or menu bar, catches every font that lands in Downloads and installs the right files before you've switched back to Figma.</p>
+      <div class="dl">
+        <a class="button" id="dl-win" data-goatcounter-click="download-exe-hero" data-goatcounter-title="Download (hero)" href="https://github.com/KumarAbhayRaj/font-auto-installer/releases/latest/download/FontAutoInstaller.exe"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 2.3l6.5-.9v6.3H0zm7.3-1L16 0v7.7H7.3zM0 8.4h6.5v6.3L0 13.8zm7.3 0H16V16l-8.7-1.2z"/></svg> Download for Windows</a>
+        <a class="button alt" id="dl-mac" data-goatcounter-click="download-mac-hero" data-goatcounter-title="Download Mac (hero)" href="https://github.com/KumarAbhayRaj/font-auto-installer/releases/latest/download/FontAutoInstaller-mac.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg> Download for Mac</a>
+      </div>
+      <span class="meta">Free forever · Windows 10 and 11 · macOS 13 and up · Apple Silicon and Intel</span>
     </section>
 
     <section class="wrap" aria-label="Demo video">
@@ -120,9 +121,9 @@
         <article><p class="big">ZIP, RAR, 7Z</p><h3>Opens whatever you throw at it</h3><p>Loose OTF and TTF files, folders, even a ZIP inside a ZIP inside a folder. Foundries love nesting. It digs 3 levels deep.</p></article>
         <article><p class="big">2, not 38</p><h3>Picks the right files</h3><p>Got a variable font in the pack? It installs that one file and skips the 36 static extras. OTF beats TTF. Italics always make the cut.</p></article>
         <article><p class="big">No doubles</p><h3>Skips what you already have</h3><p>Your font menu stays one copy long. And nothing Illustrator is using gets swapped out mid-project.</p></article>
-        <article><p class="big">Recycle Bin</p><h3>Cleans up, carefully</h3><p>A ZIP of fonts and a license goes to the Recycle Bin, never straight to the void. A ZIP with a PSD in it stays exactly where it was.</p></article>
+        <article><p class="big">Bin, not void</p><h3>Cleans up, carefully</h3><p>A ZIP of fonts and a license goes to the Recycle Bin (Trash on a Mac), never straight to the void. A ZIP with a PSD in it stays exactly where it was.</p></article>
         <article><p class="big">0 focus stolen</p><h3>Never interrupts</h3><p>The popup floats on top but never grabs your cursor. Gaming, presenting or on Do Not Disturb? It installs quietly and keeps the receipt for later.</p></article>
-        <article><p class="big">~0% CPU</p><h3>Sips battery</h3><p>It doesn't check the folder every few seconds. Windows taps it on the shoulder when a file lands. Runs in Efficiency mode, the green leaf in Task Manager.</p></article>
+        <article><p class="big">~0% CPU</p><h3>Sips battery</h3><p>It doesn't check the folder every few seconds. The system taps it on the shoulder when a file lands. On Windows it even runs in Efficiency mode, the green leaf in Task Manager.</p></article>
       </div>
     </section>
 
@@ -131,7 +132,7 @@
         <div>
           <h2>Downloaded <em>what</em> again?</h2>
           <p class="muted">We've all got a "Font-Final-v2-OTF.zip" we can't place. So every install comes with a receipt: each family name drawn in its own typeface, no specimen hunting needed.</p>
-          <p class="muted">Click a name to copy it, paste it into Illustrator, Figma or Word. Missed the popup? Left-click the tray icon for your last 50.</p>
+          <p class="muted">Click a name to copy it, paste it into Illustrator, Figma or Word. Missed the popup? Click the Aa icon in the tray or menu bar for your last 50.</p>
         </div>
         <img src="popup.png" width="540" height="502" loading="lazy" alt="Popup listing four installed fonts, Grento, Bloka, Calvin and Stellar, each name drawn in its own typeface">
       </div>
@@ -142,10 +143,17 @@
       <p class="muted">There's no internet code in this app. Not "we don't sell your data". None at all. No account, no tracking, no update pings. It runs as you, never as admin, and only touches Downloads and your personal fonts folder.</p>
       <p class="muted">Don't take my word for it. Good instinct. The code is short and every line is on <a href="https://github.com/KumarAbhayRaj/font-auto-installer">GitHub</a>.</p>
       <h3 style="margin-top:36px">Running in 30 seconds</h3>
+      <p class="os-head"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 2.3l6.5-.9v6.3H0zm7.3-1L16 0v7.7H7.3zM0 8.4h6.5v6.3L0 13.8zm7.3 0H16V16l-8.7-1.2z"/></svg> On Windows</p>
       <ol class="steps muted">
         <li>Download <code>FontAutoInstaller.exe</code> and park it somewhere permanent, like Documents. Not Downloads, or it ends up watching itself.</li>
         <li>Double-click it. Windows will say <em>"Windows protected your PC"</em> because code-signing certificates cost money and this app costs nothing. Click <b>More info</b>, then <b>Run anyway</b>.</li>
         <li>A blue <b>Aa</b> shows up near the clock (peek behind the <b>^</b>). Done. It starts with Windows from now on.</li>
+      </ol>
+      <p class="os-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg> On a Mac</p>
+      <ol class="steps muted">
+        <li>Download <code>FontAutoInstaller-mac.zip</code>, open it and drag the app into <b>Applications</b>.</li>
+        <li>Open it. macOS says it can't verify the app, because Apple charges $99 a year to notarize and this app costs nothing. Click <b>Done</b>, then go to <b>System Settings &gt; Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</li>
+        <li>An <b>Aa</b> shows up in the menu bar. Click <b>Allow</b> when macOS asks about Downloads. It starts at login from now on.</li>
       </ol>
     </section>
 
@@ -187,10 +195,11 @@
         <details><summary>Is it safe? Does it upload my files?</summary><p>It never goes online. There's no networking code to begin with, no account and no tracking. It runs without admin rights and the full source is public, so you can check every line.</p></details>
         <details><summary>Why does Windows say "Windows protected your PC"?</summary><p>The app isn't code-signed, because certificates cost real money and the app is free. Click More info, then Run anyway. Being careful? Good. Match the file's SHA-256 against the one on the <a href="https://github.com/KumarAbhayRaj/font-auto-installer/releases/latest">release page</a>.</p></details>
         <details><summary>Does it need admin rights?</summary><p>No. Fonts go into your personal fonts folder, which never needs admin.</p></details>
-        <details><summary>I missed the popup. How do I see what was installed?</summary><p>Left-click the Aa icon in the tray. Your last 50 fonts, with dates. Click any name to copy it.</p></details>
-        <details><summary>Is there a Mac version?</summary><p>Being built. Star the <a href="https://github.com/KumarAbhayRaj/font-auto-installer">GitHub repo</a> and you'll hear when it ships.</p></details>
+        <details><summary>I missed the popup. How do I see what was installed?</summary><p>Click the Aa icon in the tray (Windows) or menu bar (Mac). Your last 50 fonts, with dates. Click any name to copy it.</p></details>
+        <details><summary>Is there a Mac version?</summary><p>Yes. A native menu bar app for macOS 13 and newer, on Apple Silicon and Intel. Same rules, same receipt card, and it follows dark mode.</p></details>
+        <details><summary>Why does my Mac say it can't verify the app?</summary><p>Apple wants $99 a year to notarize apps, and this one is free. Click Done, open System Settings &gt; Privacy &amp; Security, scroll down and click Open Anyway. You only do it once.</p></details>
         <details><summary>Is it really free?</summary><p>Yes. Free for personal and client work, MIT license. No trial, no Pro version waiting to ambush you. The RTX 5090 fund is optional and purely emotional.</p></details>
-        <details><summary>How do I uninstall it?</summary><p>Right-click the tray icon, untick Start with Windows, click Quit and delete the exe. Fonts it installed stay installed. No "are you sure you want to leave?" survey.</p></details>
+        <details><summary>How do I uninstall it?</summary><p>Windows: right-click the tray icon, untick Start with Windows, click Quit and delete the exe. Mac: click the menu bar icon, untick Start at login, click Quit and drag the app to the Trash. Fonts it installed stay installed. No "are you sure you want to leave?" survey.</p></details>
       </div>
     </section>
 

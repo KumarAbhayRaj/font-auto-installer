@@ -2,11 +2,11 @@
 
 Download a font. It's installed. That's it.
 
-A tiny Windows 11 tray app for designers. It watches your **Downloads** folder and installs every new font the moment the download finishes. ZIP, RAR, 7Z, folders or single files. It picks the best version of each font, skips what you already have and tidies the download into the Recycle Bin.
+A tiny Windows and Mac app for designers. It watches your **Downloads** folder and installs every new font the moment the download finishes. ZIP, RAR, 7Z, folders or single files. It picks the best version of each font, skips what you already have and tidies the download into the Recycle Bin.
 
-No setup, no account, no internet, no admin rights. One 35 KB exe.
+No setup, no account, no internet, no admin rights. One 50 KB exe on Windows, a native menu bar app on Mac.
 
-**[Website](https://kumarabhayraj.github.io/font-auto-installer/)** · **[Download the latest version](../../releases/latest)** · **[Font guides](https://kumarabhayraj.github.io/font-auto-installer/guides/)**
+**[Website](https://kumarabhayraj.github.io/font-auto-installer/)** · **[Download for Windows](../../releases/latest/download/FontAutoInstaller.exe)** · **[Download for Mac](../../releases/latest/download/FontAutoInstaller-mac.zip)** · **[Font guides](https://kumarabhayraj.github.io/font-auto-installer/guides/)**
 
 [![Font Auto Installer website](docs/website.png)](https://kumarabhayraj.github.io/font-auto-installer/)
 
@@ -14,7 +14,7 @@ No setup, no account, no internet, no admin rights. One 35 KB exe.
 
 [![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-help%20me%20buy%20an%20RTX%205090-16140f?logo=kofi&logoColor=white)](https://ko-fi.com/singularenigma) [![UPI](https://img.shields.io/badge/UPI-India-2f45c8)](https://kumarabhayraj.github.io/font-auto-installer/#support)
 
-Free automatic font installer for Windows 11 and 10. Install fonts from ZIP, RAR and 7Z files without unzipping, pick variable fonts over static and OTF over TTF, and stop duplicate fonts. Works with fonts from Envato Elements, Google Fonts, Creative Market, Dafont and any foundry.
+Free automatic font installer for Windows 11, Windows 10 and macOS. Install fonts from ZIP, RAR and 7Z files without unzipping, pick variable fonts over static and OTF over TTF, and stop duplicate fonts. Works with fonts from Envato Elements, Google Fonts, Creative Market, Dafont and any foundry.
 
 ---
 
@@ -173,9 +173,11 @@ Output: `windows\app\FontAutoInstaller.exe`.
 | `mac/Sources/*.swift` | The Mac version: same files, same jobs, Swift and AppKit. |
 | `mac/build.sh` | Builds the universal (Apple Silicon + Intel) `.app` with `swiftc`. |
 
-## Mac version (beta)
+## Mac version
 
-A native Swift menu bar app with the same rules lives in `mac/`. It's in testing, so expect rough edges.
+A native Swift menu bar app with the same rules lives in `mac/`. macOS 13 and newer, Apple Silicon and Intel.
+
+**Install:** download [`FontAutoInstaller-mac.zip`](../../releases/latest/download/FontAutoInstaller-mac.zip), open it and drag the app into **Applications**. The app isn't notarized (that needs a paid Apple account), so the first time macOS says it can't verify it: click **Done**, open **System Settings > Privacy & Security**, scroll down and click **Open Anyway**. Or in Terminal: `xattr -dr com.apple.quarantine /Applications/FontAutoInstaller.app`
 
 **Build it yourself** (needs the free Command Line Tools: `xcode-select --install`):
 
@@ -186,17 +188,19 @@ bash mac/build.sh
 open mac/build/FontAutoInstaller.app
 ```
 
-**Or grab the beta zip** from the [releases page](../../releases) and unzip it. The app isn't notarized (that needs a paid Apple account), so macOS blocks it the first time. Either run `xattr -dr com.apple.quarantine FontAutoInstaller.app` in Terminal, or try to open it once, then go to **System Settings > Privacy & Security** and click **Open Anyway**.
-
 An **Aa** appears in the menu bar. macOS asks once for access to Downloads: click Allow. Fonts go to `~/Library/Fonts`, downloads go to the Trash, history and log live in `~/Library/Application Support/FontAutoInstaller`.
 
 Check a pack without installing: `FontAutoInstaller.app/Contents/MacOS/FontAutoInstaller --scan ~/Downloads/SomeFont.zip`
+
+Show a sample card (handy for bug reports, it also logs where the card went): `FontAutoInstaller.app/Contents/MacOS/FontAutoInstaller --test-card`
 
 Original plan: [docs/MAC_PLAN.md](docs/MAC_PLAN.md).
 
 ## Requirements
 
 Windows 11 (or Windows 10 build 17063+ with `tar.exe`). .NET Framework 4.8 is built in.
+
+macOS 13 Ventura or newer.
 
 ## License
 

@@ -78,6 +78,21 @@ function drawFund(section) {
   } else show();
 }
 
+// Mac visitors get the Mac download first, filled in, and in the header button. Windows stays the default.
+(function preferMacDownload() {
+  const isMac = /Macintosh|Mac OS X/.test(navigator.userAgent) && !/iPhone|iPad/.test(navigator.userAgent);
+  const win = document.getElementById("dl-win"), mac = document.getElementById("dl-mac"), pill = document.getElementById("dl-pill");
+  if (!isMac || !win || !mac) return;
+  win.classList.add("alt");
+  mac.classList.remove("alt");
+  mac.parentNode.insertBefore(mac, win);
+  if (pill) {
+    pill.href = mac.href;
+    pill.dataset.goatcounterClick = "download-mac-header";
+    pill.dataset.goatcounterTitle = "Download Mac (header)";
+  }
+})();
+
 (function syncChapters() {
   const video = document.getElementById("demo");
   if (!video) return;

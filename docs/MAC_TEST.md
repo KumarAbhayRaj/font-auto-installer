@@ -1,10 +1,10 @@
-# Mac beta: test checklist
+# Mac: test checklist
 
 About 10 minutes. Tick each line, note anything odd.
 
 ## Install
 
-1. Download `FontAutoInstaller-mac.zip` from the [Mac beta release](https://github.com/KumarAbhayRaj/font-auto-installer/releases/tag/v1.2.0-mac-beta) and unzip it.
+1. Download `FontAutoInstaller-mac.zip` from the [latest release](https://github.com/KumarAbhayRaj/font-auto-installer/releases/latest) and unzip it.
 2. Move `FontAutoInstaller.app` to **Applications**.
 3. Open Terminal and run: `xattr -dr com.apple.quarantine /Applications/FontAutoInstaller.app`
 4. Double-click the app.
