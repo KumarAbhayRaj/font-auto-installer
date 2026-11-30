@@ -100,6 +100,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             return
         }
         toast?.close()
+        Log.write("Card: \(title)")
         let t = Toast(title: title, subtitle: subtitle, entries: entries)
         t.onClose = { [weak self, weak t] in if self?.toast === t { self?.toast = nil } }
         toast = t
@@ -119,6 +120,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                   let rect = CGRect(dictionaryRepresentation: b as CFDictionary) else { continue }
             if rect.width >= screen.frame.width && rect.height >= screen.frame.height { return true }
         }
+        return false
+    }
+
+    /// Double-clicking the app while it runs doesn't start a second copy: macOS sends this "reopen" instead.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        showRunning()
         return false
     }
 

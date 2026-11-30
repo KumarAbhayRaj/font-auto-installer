@@ -64,11 +64,28 @@ jobs:
           echo "--- log"; tail -5 ~/Library/Application\ Support/FontAutoInstaller/log.txt
           grep -q "Card shown" ~/Library/Application\ Support/FontAutoInstaller/log.txt
 
+      - name: Double-click while running shows the "already running" card
+        continue-on-error: true
+        run: |
+          APP="$PWD/mac/build/FontAutoInstaller.app"
+          LOG=~/Library/Application\ Support/FontAutoInstaller/log.txt
+          open "$APP"; sleep 4
+          open "$APP"; sleep 2
+          screencapture -x reopen.png || true
+          open -R "$APP"; sleep 2
+          screencapture -x icon.png || true
+          killall FontAutoInstaller || true
+          tail -4 "$LOG"
+          grep -q "Card: Font Auto Installer is already running" "$LOG"
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: card-screenshot
-          path: card.png
+          path: |
+            card.png
+            reopen.png
+            icon.png
           if-no-files-found: ignore
 
       - name: Zip the app
