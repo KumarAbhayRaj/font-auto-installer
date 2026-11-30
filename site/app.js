@@ -78,6 +78,10 @@ function drawFund(section) {
   } else show();
 }
 
+// Keeps "Stop. It's 2026." current without editing the page every January.
+const yr = document.getElementById("yr");
+if (yr) yr.textContent = new Date().getFullYear();
+
 // Mac visitors get the Mac download first, filled in, and in the header button. Windows stays the default.
 (function preferMacDownload() {
   const isMac = /Macintosh|Mac OS X/.test(navigator.userAgent) && !/iPhone|iPad/.test(navigator.userAgent);
