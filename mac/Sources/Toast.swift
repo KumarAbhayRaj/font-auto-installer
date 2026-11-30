@@ -141,7 +141,10 @@ final class Toast {
         panel.alphaValue = 1
         panel.orderFrontRegardless()
         scheduleFade()
+        Log.write("Card shown: frame \(Toast.rect(panel.frame)), visible \(panel.isVisible), onscreen \(panel.occlusionState.contains(.visible)), screen \(Toast.rect(vf))")
     }
+
+    private static func rect(_ r: NSRect) -> String { "\(Int(r.minX)),\(Int(r.minY)) \(Int(r.width))x\(Int(r.height))" }
 
     func close() {
         fadeTimer?.invalidate()

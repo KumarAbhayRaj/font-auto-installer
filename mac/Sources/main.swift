@@ -57,6 +57,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         for item in menu.items where item.action != nil { item.target = self }
         statusItem.menu = menu
 
+        // --test-card: show a sample card, log what happened, quit after 8 s. Used by CI and for bug reports.
+        if CommandLine.arguments.contains("--test-card") {
+            let sample = FontEntry(family: "Georgia", detail: "Test card  ·  Regular", filePath: nil, isNew: true)
+            showCard("Installed 1 font", "test.zip moved to Trash.", [sample])
+            DispatchQueue.main.asyncAfter(deadline: .now() + 8) { NSApp.terminate(nil) }
+            return
+        }
+
         applyLoginDefault()
 
         watcher = DownloadWatcher(folder: AppPaths.downloads) { [weak self] path in
@@ -87,7 +95,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func showCard(_ title: String, _ subtitle: String, _ entries: [FontEntry]) {
         if frontAppIsFullscreen() {
-            Log.write("Popup skipped: a fullscreen app is in front. See Recently installed fonts.")
+            let front = NSWorkspace.shared.frontmostApplication?.localizedName ?? "?"
+            Log.write("Popup skipped: \(front) is fullscreen. See Recently installed fonts.")
             return
         }
         toast?.close()
@@ -211,7 +220,7 @@ if let i = args.firstIndex(of: "--scan"), i + 1 < args.count {
 // One copy only: a second launch just asks the running one to say hello.
 let others = NSRunningApplication.runningApplications(withBundleIdentifier: bundleID)
     .filter { $0.processIdentifier != ProcessInfo.processInfo.processIdentifier }
-if !others.isEmpty {
+if !others.isEmpty && !args.contains("--test-card") {
     DistributedNotificationCenter.default().postNotificationName(showNotice, object: nil, userInfo: nil, deliverImmediately: true)
     exit(0)
 }

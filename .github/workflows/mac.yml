@@ -53,6 +53,24 @@ jobs:
           ls ~/Library/Fonts | grep -i fraunces
           test ! -e ~/Downloads/Fraunces.zip
 
+      - name: Card shows on screen
+        continue-on-error: true
+        run: |
+          BIN=mac/build/FontAutoInstaller.app/Contents/MacOS/FontAutoInstaller
+          "$BIN" --test-card & PID=$!
+          sleep 3
+          screencapture -x card.png || true
+          wait $PID || true
+          echo "--- log"; tail -5 ~/Library/Application\ Support/FontAutoInstaller/log.txt
+          grep -q "Card shown" ~/Library/Application\ Support/FontAutoInstaller/log.txt
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: card-screenshot
+          path: card.png
+          if-no-files-found: ignore
+
       - name: Zip the app
         run: |
           cd mac/build
